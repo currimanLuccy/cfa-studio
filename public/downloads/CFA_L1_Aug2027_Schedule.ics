@@ -1,0 +1,1591 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CFA Level 1 Aug 2027 Studio V2//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:CFA L1 Aug 2027 (4h Wkday / 1.5h Wknd Drill)
+BEGIN:VEVENT
+UID:cfal1v2-20261125@antigravity.local
+DTSTART;VALUE=DATE:20261125
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (1/10) — M0.1: Time Value of Money Foundations + M0.2: TI BA II Plus Setup & Basic Operations (+2 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.5–33 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.5–33 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261126@antigravity.local
+DTSTART;VALUE=DATE:20261126
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (2/10) — M0.4: Cash Flow Worksheet (CF\, NPV\, IRR) + M1: Rates and Returns (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.26–91 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.26–91 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261127@antigravity.local
+DTSTART;VALUE=DATE:20261127
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (3/10) — M2: The Time Value of Money in Finance
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.61–91 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.61–91 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261128@antigravity.local
+DTSTART;VALUE=DATE:20261128
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Quantitative Methods 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Quantitative Methods (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261129@antigravity.local
+DTSTART;VALUE=DATE:20261129
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Quantitative Methods Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Quantitative Methods) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261130@antigravity.local
+DTSTART;VALUE=DATE:20261130
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (4/10) — M2: The Time Value of Money in Finance + M3: Statistical Measures of Asset Returns
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.61–126 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.61–126 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261201@antigravity.local
+DTSTART;VALUE=DATE:20261201
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (5/10) — M3: Statistical Measures of Asset Returns + M4: Probability Trees and Conditional Expectations (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.92–162 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.92–162 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261202@antigravity.local
+DTSTART;VALUE=DATE:20261202
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (6/10) — M5: Portfolio Mathematics + M6: Simulation Methods (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.146–197 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.146–197 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261203@antigravity.local
+DTSTART;VALUE=DATE:20261203
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (7/10) — M7: Estimation and Inference + M8: Hypothesis Testing
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.174–219 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.174–219 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261204@antigravity.local
+DTSTART;VALUE=DATE:20261204
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (8/10) — M8: Hypothesis Testing + M9: Parametric & Non-Parametric Tests of Independence (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.198–268 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.198–268 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261205@antigravity.local
+DTSTART;VALUE=DATE:20261205
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Quantitative Methods 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Quantitative Methods (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261206@antigravity.local
+DTSTART;VALUE=DATE:20261206
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Quantitative Methods Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Quantitative Methods) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261207@antigravity.local
+DTSTART;VALUE=DATE:20261207
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (9/10) — M10: Simple Linear Regression
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.230–268 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.230–268 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261208@antigravity.local
+DTSTART;VALUE=DATE:20261208
+SUMMARY:[CFA 4.0h Study] Quantitative Methods (10/10) — M10: Simple Linear Regression + M11: Introduction to Big Data Techniques
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.230–287 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.230–287 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261209@antigravity.local
+DTSTART;VALUE=DATE:20261209
+SUMMARY:[CFA 4.0h Study] Economics (1/11) — M1: The Firm and Market Structures
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.6–42 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.6–42 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261210@antigravity.local
+DTSTART;VALUE=DATE:20261210
+SUMMARY:[CFA 4.0h Study] Economics (2/11) — M1: The Firm and Market Structures + M2: Understanding Business Cycles
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.6–70 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.6–70 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261211@antigravity.local
+DTSTART;VALUE=DATE:20261211
+SUMMARY:[CFA 4.0h Study] Economics (3/11) — M2: Understanding Business Cycles
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.43–70 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.43–70 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261212@antigravity.local
+DTSTART;VALUE=DATE:20261212
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Economics 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Economics (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261213@antigravity.local
+DTSTART;VALUE=DATE:20261213
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Economics Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Economics) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261214@antigravity.local
+DTSTART;VALUE=DATE:20261214
+SUMMARY:[CFA 4.0h Study] Economics (4/11) — M2: Understanding Business Cycles + M3: Fiscal Policy
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.43–92 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.43–92 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261215@antigravity.local
+DTSTART;VALUE=DATE:20261215
+SUMMARY:[CFA 4.0h Study] Economics (5/11) — M3: Fiscal Policy + Monetary Policy
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.71–117 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.71–117 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261216@antigravity.local
+DTSTART;VALUE=DATE:20261216
+SUMMARY:[CFA 4.0h Study] Economics (6/11) — Monetary Policy + M5: Introduction to Geopolitics
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.93–151 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.93–151 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261217@antigravity.local
+DTSTART;VALUE=DATE:20261217
+SUMMARY:[CFA 4.0h Study] Economics (7/11) — M5: Introduction to Geopolitics
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.118–151 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.118–151 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261218@antigravity.local
+DTSTART;VALUE=DATE:20261218
+SUMMARY:[CFA 4.0h Study] Economics (8/11) — M5: Introduction to Geopolitics + M6: International Trade
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.118–170 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.118–170 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261219@antigravity.local
+DTSTART;VALUE=DATE:20261219
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Economics 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Economics (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261220@antigravity.local
+DTSTART;VALUE=DATE:20261220
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Economics Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Economics) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261221@antigravity.local
+DTSTART;VALUE=DATE:20261221
+SUMMARY:[CFA 4.0h Study] Economics (9/11) — M6: International Trade + M7: Capital Flows and the FX Market
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.152–200 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.152–200 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261222@antigravity.local
+DTSTART;VALUE=DATE:20261222
+SUMMARY:[CFA 4.0h Study] Economics (10/11) — M7: Capital Flows and the FX Market
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.171–200 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.171–200 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261223@antigravity.local
+DTSTART;VALUE=DATE:20261223
+SUMMARY:[CFA 4.0h Study] Economics (11/11) — M7: Capital Flows and the FX Market + M8: Exchange Rate Calculations
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.171–216 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.171–216 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261224@antigravity.local
+DTSTART;VALUE=DATE:20261224
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (1/17) — M1: Introduction to Financial Statement Analysis
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.4–25 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.4–25 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261225@antigravity.local
+DTSTART;VALUE=DATE:20261225
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (2/17) — M1: Introduction to Financial Statement Analysis + Foundational Accounting Mechanics (Double-Entry & Accruals) (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.4–94 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.4–94 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261226@antigravity.local
+DTSTART;VALUE=DATE:20261226
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Financial Statement Analysis 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Financial Statement Analysis (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261227@antigravity.local
+DTSTART;VALUE=DATE:20261227
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Financial Statement Analysis Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Financial Statement Analysis) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261228@antigravity.local
+DTSTART;VALUE=DATE:20261228
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (3/17) — M2: Analyzing Income Statements
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.38–94 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.38–94 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261229@antigravity.local
+DTSTART;VALUE=DATE:20261229
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (4/17) — M2: Analyzing Income Statements
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.38–94 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.38–94 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261230@antigravity.local
+DTSTART;VALUE=DATE:20261230
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (5/17) — M2: Analyzing Income Statements + M3: Analyzing Balance Sheets
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.38–126 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.38–126 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20261231@antigravity.local
+DTSTART;VALUE=DATE:20261231
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (6/17) — M3: Analyzing Balance Sheets
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.95–126 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.95–126 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270101@antigravity.local
+DTSTART;VALUE=DATE:20270101
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 New Year's Day (元旦) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270102@antigravity.local
+DTSTART;VALUE=DATE:20270102
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 New Year's Day (元旦) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270103@antigravity.local
+DTSTART;VALUE=DATE:20270103
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 New Year's Day (元旦) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270104@antigravity.local
+DTSTART;VALUE=DATE:20270104
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (7/17) — M3: Analyzing Balance Sheets + M4-5: Analyzing Statements of Cash Flows I & II
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.95–154 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.95–154 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270105@antigravity.local
+DTSTART;VALUE=DATE:20270105
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (8/17) — M4-5: Analyzing Statements of Cash Flows I & II + M11: Financial Analysis Techniques & DuPont Decomposition
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.127–176 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.127–176 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270106@antigravity.local
+DTSTART;VALUE=DATE:20270106
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (9/17) — M11: Financial Analysis Techniques & DuPont Decomposition + M6: Analysis of Inventories (FIFO vs. LIFO)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.155–207 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.155–207 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270107@antigravity.local
+DTSTART;VALUE=DATE:20270107
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (10/17) — M6: Analysis of Inventories (FIFO vs. LIFO)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.177–207 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.177–207 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270108@antigravity.local
+DTSTART;VALUE=DATE:20270108
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (11/17) — M6: Analysis of Inventories (FIFO vs. LIFO) + M7: Analysis of Long-Term Assets (Capitalization\, Depreciation & Impairment)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.177–247 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.177–247 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270109@antigravity.local
+DTSTART;VALUE=DATE:20270109
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Financial Statement Analysis 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Financial Statement Analysis (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270110@antigravity.local
+DTSTART;VALUE=DATE:20270110
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Financial Statement Analysis Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Financial Statement Analysis) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270111@antigravity.local
+DTSTART;VALUE=DATE:20270111
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (12/17) — M7: Analysis of Long-Term Assets (Capitalization\, Depreciation & Impairment)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.208–247 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.208–247 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270112@antigravity.local
+DTSTART;VALUE=DATE:20270112
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (13/17) — M7: Analysis of Long-Term Assets (Capitalization\, Depreciation & Impairment) + M8: Topics in Long-Term Liabilities and Equity (Leases & Pensions)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.208–289 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.208–289 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270113@antigravity.local
+DTSTART;VALUE=DATE:20270113
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (14/17) — M8: Topics in Long-Term Liabilities and Equity (Leases & Pensions)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.248–289 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.248–289 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270114@antigravity.local
+DTSTART;VALUE=DATE:20270114
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (15/17) — M8: Topics in Long-Term Liabilities and Equity (Leases & Pensions) + M9: Analysis of Income Taxes (DTA\, DTL & Valuation Allowance)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.248–314 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.248–314 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270115@antigravity.local
+DTSTART;VALUE=DATE:20270115
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (16/17) — M9: Analysis of Income Taxes (DTA\, DTL & Valuation Allowance) + M10: Financial Reporting Quality
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.290–324 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.290–324 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270116@antigravity.local
+DTSTART;VALUE=DATE:20270116
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Financial Statement Analysis 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Financial Statement Analysis (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270117@antigravity.local
+DTSTART;VALUE=DATE:20270117
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Financial Statement Analysis Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Financial Statement Analysis) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270118@antigravity.local
+DTSTART;VALUE=DATE:20270118
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis (17/17) — M10: Financial Reporting Quality + M12: Introduction to Financial Statement Modeling
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.315–337 (Class Video ~3.8h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.315–337 · Video ~3.8h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270119@antigravity.local
+DTSTART;VALUE=DATE:20270119
+SUMMARY:[CFA 4.0h Study] Corporate Issuers (1/7) — M1: Working Capital and Liquidity
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.5–25 (Class Video ~3.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.5–25 · Video ~3.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270120@antigravity.local
+DTSTART;VALUE=DATE:20270120
+SUMMARY:[CFA 4.0h Study] Corporate Issuers (2/7) — M1: Working Capital and Liquidity + M2: Capital Investments and Capital Allocation
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.5–55 (Class Video ~3.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.5–55 · Video ~3.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270121@antigravity.local
+DTSTART;VALUE=DATE:20270121
+SUMMARY:[CFA 4.0h Study] Corporate Issuers (3/7) — M2: Capital Investments and Capital Allocation + M3: Capital Structure
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.26–79 (Class Video ~3.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.26–79 · Video ~3.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270122@antigravity.local
+DTSTART;VALUE=DATE:20270122
+SUMMARY:[CFA 4.0h Study] Corporate Issuers (4/7) — M3: Capital Structure + M4: Business Models
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.56–93 (Class Video ~3.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.56–93 · Video ~3.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270123@antigravity.local
+DTSTART;VALUE=DATE:20270123
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Corporate Issuers 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Corporate Issuers (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270124@antigravity.local
+DTSTART;VALUE=DATE:20270124
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Corporate Issuers Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Corporate Issuers) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270125@antigravity.local
+DTSTART;VALUE=DATE:20270125
+SUMMARY:[CFA 4.0h Study] Corporate Issuers (5/7) — M4: Business Models + M5: Organizational Forms\, Corporate Issuer Features & Ownership
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.80–111 (Class Video ~3.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.80–111 · Video ~3.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270126@antigravity.local
+DTSTART;VALUE=DATE:20270126
+SUMMARY:[CFA 4.0h Study] Corporate Issuers (6/7) — M5: Organizational Forms\, Corporate Issuer Features & Ownership + M6: Investors and Other Stakeholders
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.94–124 (Class Video ~3.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.94–124 · Video ~3.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270127@antigravity.local
+DTSTART;VALUE=DATE:20270127
+SUMMARY:[CFA 4.0h Study] Corporate Issuers (7/7) — M6: Investors and Other Stakeholders + M7: Corporate Governance: Conflicts\, Mechanisms\, Risks & Benefits
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.112–136 (Class Video ~3.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.112–136 · Video ~3.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270128@antigravity.local
+DTSTART;VALUE=DATE:20270128
+SUMMARY:[CFA 4.0h Study] Equity Investments (1/9) — M1: Market Organization and Structure
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.3–78 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.3–78 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270129@antigravity.local
+DTSTART;VALUE=DATE:20270129
+SUMMARY:[CFA 4.0h Study] Equity Investments (2/9) — M1: Market Organization and Structure
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.3–78 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.3–78 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270130@antigravity.local
+DTSTART;VALUE=DATE:20270130
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Equity Investments 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Equity Investments (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270131@antigravity.local
+DTSTART;VALUE=DATE:20270131
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Equity Investments Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Equity Investments) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270201@antigravity.local
+DTSTART;VALUE=DATE:20270201
+SUMMARY:[CFA 4.0h Study] Equity Investments (3/9) — M1: Market Organization and Structure
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.3–78 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.3–78 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270202@antigravity.local
+DTSTART;VALUE=DATE:20270202
+SUMMARY:[CFA 4.0h Study] Equity Investments (4/9) — M1: Market Organization and Structure + M2: Security Market Indexes
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.3–98 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.3–98 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270203@antigravity.local
+DTSTART;VALUE=DATE:20270203
+SUMMARY:[CFA 4.0h Study] Equity Investments (5/9) — M2: Security Market Indexes + M3: Market Efficiency (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.79–134 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.79–134 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270204@antigravity.local
+DTSTART;VALUE=DATE:20270204
+SUMMARY:[CFA 4.0h Study] Equity Investments (6/9) — M4: Overview of Equity Securities + M8: Equity Valuation — Concepts and Basic Tools
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.117–161 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.117–161 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270205@antigravity.local
+DTSTART;VALUE=DATE:20270205
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270206@antigravity.local
+DTSTART;VALUE=DATE:20270206
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270207@antigravity.local
+DTSTART;VALUE=DATE:20270207
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270208@antigravity.local
+DTSTART;VALUE=DATE:20270208
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270209@antigravity.local
+DTSTART;VALUE=DATE:20270209
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270210@antigravity.local
+DTSTART;VALUE=DATE:20270210
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270211@antigravity.local
+DTSTART;VALUE=DATE:20270211
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270212@antigravity.local
+DTSTART;VALUE=DATE:20270212
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270213@antigravity.local
+DTSTART;VALUE=DATE:20270213
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Spring Festival (春节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270214@antigravity.local
+DTSTART;VALUE=DATE:20270214
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Equity Investments Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Equity Investments) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270215@antigravity.local
+DTSTART;VALUE=DATE:20270215
+SUMMARY:[CFA 4.0h Study] Equity Investments (7/9) — M8: Equity Valuation — Concepts and Basic Tools + M5: Company Analysis — Past and Present
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.135–182 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.135–182 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270216@antigravity.local
+DTSTART;VALUE=DATE:20270216
+SUMMARY:[CFA 4.0h Study] Equity Investments (8/9) — M5: Company Analysis — Past and Present + M6: Industry and Competitive Analysis
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.162–204 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.162–204 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270217@antigravity.local
+DTSTART;VALUE=DATE:20270217
+SUMMARY:[CFA 4.0h Study] Equity Investments (9/9) — M6: Industry and Competitive Analysis + M7: Company Analysis — Forecasting
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.183–216 (Class Video ~2.4h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.183–216 · Video ~2.4h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270218@antigravity.local
+DTSTART;VALUE=DATE:20270218
+SUMMARY:[CFA 4.0h Study] Fixed Income (1/13) — M1: Fixed-Income Instrument Features + M2: Fixed-Income Cash Flows and Types
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.5–59 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.5–59 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270219@antigravity.local
+DTSTART;VALUE=DATE:20270219
+SUMMARY:[CFA 4.0h Study] Fixed Income (2/13) — M2: Fixed-Income Cash Flows and Types + M3: Fixed-Income Issuance and Trading
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.23–80 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.23–80 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270220@antigravity.local
+DTSTART;VALUE=DATE:20270220
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Fixed Income 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Fixed Income (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270221@antigravity.local
+DTSTART;VALUE=DATE:20270221
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Fixed Income Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Fixed Income) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270222@antigravity.local
+DTSTART;VALUE=DATE:20270222
+SUMMARY:[CFA 4.0h Study] Fixed Income (3/13) — M3: Fixed-Income Issuance and Trading + M4: Fixed-Income Markets for Corporate Issuers
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.60–108 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.60–108 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270223@antigravity.local
+DTSTART;VALUE=DATE:20270223
+SUMMARY:[CFA 4.0h Study] Fixed Income (4/13) — M4: Fixed-Income Markets for Corporate Issuers + M5: Fixed-Income Markets for Government Issuers
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.81–127 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.81–127 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270224@antigravity.local
+DTSTART;VALUE=DATE:20270224
+SUMMARY:[CFA 4.0h Study] Fixed Income (5/13) — M5: Fixed-Income Markets for Government Issuers + M6: Fixed-Income Bond Valuation : Prices and Yields (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.109–175 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.109–175 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270225@antigravity.local
+DTSTART;VALUE=DATE:20270225
+SUMMARY:[CFA 4.0h Study] Fixed Income (6/13) — M7: Yield and Yield Spread Measures for Fixed-Rate Bonds + M8: Yield and Yield Spread Measures for Floating-Rate Instruments
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.156–190 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.156–190 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270226@antigravity.local
+DTSTART;VALUE=DATE:20270226
+SUMMARY:[CFA 4.0h Study] Fixed Income (7/13) — M8: Yield and Yield Spread Measures for Floating-Rate Instruments + M9: The Term Structure of Interest Rates: Spot\, Par\, and Forward Curves (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.176–220 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.176–220 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270227@antigravity.local
+DTSTART;VALUE=DATE:20270227
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Fixed Income 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Fixed Income (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270228@antigravity.local
+DTSTART;VALUE=DATE:20270228
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Fixed Income Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Fixed Income) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270301@antigravity.local
+DTSTART;VALUE=DATE:20270301
+SUMMARY:[CFA 4.0h Study] Fixed Income (8/13) — M10: Interest Rate Risk and Return + M11: Yield-Based Bond Duration Measures and Properties (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.205–258 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.205–258 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270302@antigravity.local
+DTSTART;VALUE=DATE:20270302
+SUMMARY:[CFA 4.0h Study] Fixed Income (9/13) — M12: Yield-Based Bond Convexity and Portfolio Properties + M13: Curve-Based and Empirical Fixed-Income Risk Measures (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.240–298 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.240–298 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270303@antigravity.local
+DTSTART;VALUE=DATE:20270303
+SUMMARY:[CFA 4.0h Study] Fixed Income (10/13) — M14: Credit Risk + M15: Credit Analysis for Government Issuers
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.276–312 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.276–312 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270304@antigravity.local
+DTSTART;VALUE=DATE:20270304
+SUMMARY:[CFA 4.0h Study] Fixed Income (11/13) — M15: Credit Analysis for Government Issuers + M16: Credit Analysis for Corporate Issuers (+2 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.299–364 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.299–364 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270305@antigravity.local
+DTSTART;VALUE=DATE:20270305
+SUMMARY:[CFA 4.0h Study] Fixed Income (12/13) — M18: Asset-Backed Security (ABS) Instrument and Market Features + Mortgage-Backed Security (MBS) Instrument and Market Features
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.339–399 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.339–399 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270306@antigravity.local
+DTSTART;VALUE=DATE:20270306
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Fixed Income 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Fixed Income (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270307@antigravity.local
+DTSTART;VALUE=DATE:20270307
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Fixed Income Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Fixed Income) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270308@antigravity.local
+DTSTART;VALUE=DATE:20270308
+SUMMARY:[CFA 4.0h Study] Fixed Income (13/13) — Mortgage-Backed Security (MBS) Instrument and Market Features
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.365–399 (Class Video ~2.3h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.365–399 · Video ~2.3h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270309@antigravity.local
+DTSTART;VALUE=DATE:20270309
+SUMMARY:[CFA 4.0h Study] Derivatives (1/6) — M1: Derivative Instrument and Derivative Market Features + M2: Forward Commitment and Contingent Claim Features & Instruments
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.5–31 (Class Video ~4.1h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.5–31 · Video ~4.1h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270310@antigravity.local
+DTSTART;VALUE=DATE:20270310
+SUMMARY:[CFA 4.0h Study] Derivatives (2/6) — M2: Forward Commitment and Contingent Claim Features & Instruments + M3: Derivative Benefits\, Risks\, and Issuer & Investor Uses
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.13–38 (Class Video ~4.1h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.13–38 · Video ~4.1h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270311@antigravity.local
+DTSTART;VALUE=DATE:20270311
+SUMMARY:[CFA 4.0h Study] Derivatives (3/6) — M3: Derivative Benefits\, Risks\, and Issuer & Investor Uses + M4: Arbitrage\, Replication\, and the Cost of Carry in Pricing Derivatives (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.32–57 (Class Video ~4.1h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.32–57 · Video ~4.1h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270312@antigravity.local
+DTSTART;VALUE=DATE:20270312
+SUMMARY:[CFA 4.0h Study] Derivatives (4/6) — M5: Pricing and Valuation of Forward Contracts + M6: Pricing and Valuation of Futures Contracts (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.46–74 (Class Video ~4.1h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.46–74 · Video ~4.1h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270313@antigravity.local
+DTSTART;VALUE=DATE:20270313
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Derivatives 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Derivatives (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270314@antigravity.local
+DTSTART;VALUE=DATE:20270314
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Derivatives Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Derivatives) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270315@antigravity.local
+DTSTART;VALUE=DATE:20270315
+SUMMARY:[CFA 4.0h Study] Derivatives (5/6) — M7: Pricing and Valuation of Interest Rates and Other Swaps + M8: Pricing and Valuation of Options (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.63–87 (Class Video ~4.1h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.63–87 · Video ~4.1h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270316@antigravity.local
+DTSTART;VALUE=DATE:20270316
+SUMMARY:[CFA 4.0h Study] Derivatives (6/6) — M9: Option Replication Using Put–Call Parity + M10: Valuing a Derivative Using a One-Period Binomial Model
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.81–97 (Class Video ~4.1h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.81–97 · Video ~4.1h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270317@antigravity.local
+DTSTART;VALUE=DATE:20270317
+SUMMARY:[CFA 4.0h Study] Alternative Investments (1/5) — Alternative Investment Features\, Methods\, and Structures + Alternative Investment Performance and Returns
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.4–39 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.4–39 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270318@antigravity.local
+DTSTART;VALUE=DATE:20270318
+SUMMARY:[CFA 4.0h Study] Alternative Investments (2/5) — Alternative Investment Performance and Returns + Hedge Funds
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.17–57 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.17–57 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270319@antigravity.local
+DTSTART;VALUE=DATE:20270319
+SUMMARY:[CFA 4.0h Study] Alternative Investments (3/5) — Hedge Funds + Investments in Private Capital: Equity and Debt
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.40–73 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.40–73 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270320@antigravity.local
+DTSTART;VALUE=DATE:20270320
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Alternative Investments 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Alternative Investments (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270321@antigravity.local
+DTSTART;VALUE=DATE:20270321
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Alternative Investments Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Alternative Investments) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270322@antigravity.local
+DTSTART;VALUE=DATE:20270322
+SUMMARY:[CFA 4.0h Study] Alternative Investments (4/5) — Investments in Private Capital: Equity and Debt + Real Estate and Infrastructure (+1 more)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.58–96 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.58–96 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270323@antigravity.local
+DTSTART;VALUE=DATE:20270323
+SUMMARY:[CFA 4.0h Study] Alternative Investments (5/5) — Natural Resources + Introduction to Digital Assets
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.89–115 (Class Video ~2.6h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.89–115 · Video ~2.6h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270324@antigravity.local
+DTSTART;VALUE=DATE:20270324
+SUMMARY:[CFA 4.0h Study] Portfolio Management (1/8) — M1: Portfolio Risk and Return: Part I
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.5–31 (Class Video ~3.7h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.5–31 · Video ~3.7h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270325@antigravity.local
+DTSTART;VALUE=DATE:20270325
+SUMMARY:[CFA 4.0h Study] Portfolio Management (2/8) — M1: Portfolio Risk and Return: Part I + M2: Portfolio Risk and Return: Part II
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.5–57 (Class Video ~3.7h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.5–57 · Video ~3.7h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270326@antigravity.local
+DTSTART;VALUE=DATE:20270326
+SUMMARY:[CFA 4.0h Study] Portfolio Management (3/8) — M2: Portfolio Risk and Return: Part II + M3: Portfolio Management: An Overview
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.32–81 (Class Video ~3.7h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.32–81 · Video ~3.7h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270327@antigravity.local
+DTSTART;VALUE=DATE:20270327
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Portfolio Management 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Portfolio Management (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270328@antigravity.local
+DTSTART;VALUE=DATE:20270328
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Portfolio Management Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Portfolio Management) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270329@antigravity.local
+DTSTART;VALUE=DATE:20270329
+SUMMARY:[CFA 4.0h Study] Portfolio Management (4/8) — M3: Portfolio Management: An Overview
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.58–81 (Class Video ~3.7h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.58–81 · Video ~3.7h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270330@antigravity.local
+DTSTART;VALUE=DATE:20270330
+SUMMARY:[CFA 4.0h Study] Portfolio Management (5/8) — M3: Portfolio Management: An Overview + M4: Basics of Portfolio Planning and Construction
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.58–95 (Class Video ~3.7h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.58–95 · Video ~3.7h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270331@antigravity.local
+DTSTART;VALUE=DATE:20270331
+SUMMARY:[CFA 4.0h Study] Portfolio Management (6/8) — M4: Basics of Portfolio Planning and Construction + M5: The Behavioral Biases of Individuals
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.82–130 (Class Video ~3.7h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.82–130 · Video ~3.7h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270401@antigravity.local
+DTSTART;VALUE=DATE:20270401
+SUMMARY:[CFA 4.0h Study] Portfolio Management (7/8) — M5: The Behavioral Biases of Individuals
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.96–130 (Class Video ~3.7h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.96–130 · Video ~3.7h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270402@antigravity.local
+DTSTART;VALUE=DATE:20270402
+SUMMARY:[CFA 4.0h Study] Portfolio Management (8/8) — M5: The Behavioral Biases of Individuals + M6: Introduction to Risk Management
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.96–147 (Class Video ~3.7h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.96–147 · Video ~3.7h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270403@antigravity.local
+DTSTART;VALUE=DATE:20270403
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Qingming Festival (清明节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270404@antigravity.local
+DTSTART;VALUE=DATE:20270404
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Qingming Festival (清明节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270405@antigravity.local
+DTSTART;VALUE=DATE:20270405
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Qingming Festival (清明节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270406@antigravity.local
+DTSTART;VALUE=DATE:20270406
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (1/14) — M1–M2: Ethics & Trust in the Investment Profession + Code of Ethics Overview
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.1–95 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.1–95 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270407@antigravity.local
+DTSTART;VALUE=DATE:20270407
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (2/14) — M1–M2: Ethics & Trust in the Investment Profession + Code of Ethics Overview
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.1–95 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.1–95 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270408@antigravity.local
+DTSTART;VALUE=DATE:20270408
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (3/14) — M1–M2: Ethics & Trust in the Investment Profession + Code of Ethics Overview + M3 (Part A): Guidance for Standards I–III (Professionalism\, Capital Markets & Clients)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.1–261 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.1–261 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270409@antigravity.local
+DTSTART;VALUE=DATE:20270409
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (4/14) — M3 (Part A): Guidance for Standards I–III (Professionalism\, Capital Markets & Clients)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.96–261 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.96–261 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270410@antigravity.local
+DTSTART;VALUE=DATE:20270410
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Ethical & Professional Standards 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Ethical & Professional Standards (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270411@antigravity.local
+DTSTART;VALUE=DATE:20270411
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Ethical & Professional Standards Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Ethical & Professional Standards) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270412@antigravity.local
+DTSTART;VALUE=DATE:20270412
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (5/14) — M3 (Part A): Guidance for Standards I–III (Professionalism\, Capital Markets & Clients)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.96–261 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.96–261 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270413@antigravity.local
+DTSTART;VALUE=DATE:20270413
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (6/14) — M3 (Part A): Guidance for Standards I–III (Professionalism\, Capital Markets & Clients)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.96–261 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.96–261 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270414@antigravity.local
+DTSTART;VALUE=DATE:20270414
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (7/14) — M3 (Part A): Guidance for Standards I–III (Professionalism\, Capital Markets & Clients)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.96–261 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.96–261 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270415@antigravity.local
+DTSTART;VALUE=DATE:20270415
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (8/14) — M3 (Part A): Guidance for Standards I–III (Professionalism\, Capital Markets & Clients) + M3 (Part B): Guidance for Standards IV–VII (Employers\, Analysis\, Conflicts & CFA)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.96–155 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.96–155 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270416@antigravity.local
+DTSTART;VALUE=DATE:20270416
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (9/14) — M3 (Part B): Guidance for Standards IV–VII (Employers\, Analysis\, Conflicts & CFA)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.1–155 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.1–155 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270417@antigravity.local
+DTSTART;VALUE=DATE:20270417
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Ethical & Professional Standards 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Ethical & Professional Standards (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270418@antigravity.local
+DTSTART;VALUE=DATE:20270418
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Ethical & Professional Standards Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Ethical & Professional Standards) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270419@antigravity.local
+DTSTART;VALUE=DATE:20270419
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (10/14) — M3 (Part B): Guidance for Standards IV–VII (Employers\, Analysis\, Conflicts & CFA)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.1–155 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.1–155 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270420@antigravity.local
+DTSTART;VALUE=DATE:20270420
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (11/14) — M3 (Part B): Guidance for Standards IV–VII (Employers\, Analysis\, Conflicts & CFA)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.1–155 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.1–155 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270421@antigravity.local
+DTSTART;VALUE=DATE:20270421
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (12/14) — M3 (Part B): Guidance for Standards IV–VII (Employers\, Analysis\, Conflicts & CFA)
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.1–155 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.1–155 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270422@antigravity.local
+DTSTART;VALUE=DATE:20270422
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (13/14) — M3 (Part B): Guidance for Standards IV–VII (Employers\, Analysis\, Conflicts & CFA) + M4: Introduction to Global Investment Performance Standards (GIPS) & Case Vignettes
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.1–218 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.1–218 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270423@antigravity.local
+DTSTART;VALUE=DATE:20270423
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards (14/14) — M4: Introduction to Global Investment Performance Standards (GIPS) & Case Vignettes
+DESCRIPTION:2.5h Study Hub Module Notes & Core Lecture Slides p.156–218 (Class Video ~2.2h) • 1.0h Official Curriculum End-of-Chapter (EOC) Problems • 0.5h Module Mindmap & Bilingual Technical Terms (Slides p.156–218 · Video ~2.2h)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270424@antigravity.local
+DTSTART;VALUE=DATE:20270424
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Ethical & Professional Standards 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Ethical & Professional Standards (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270425@antigravity.local
+DTSTART;VALUE=DATE:20270425
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Ethical & Professional Standards Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Ethical & Professional Standards) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270426@antigravity.local
+DTSTART;VALUE=DATE:20270426
+SUMMARY:[CFA 4.0h Study] Quantitative Methods Intensive Review (1/3) — Crash Deck + 1000-Q #1–#31
+DESCRIPTION:1.25h Quantitative Methods Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#31 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#31)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270427@antigravity.local
+DTSTART;VALUE=DATE:20270427
+SUMMARY:[CFA 4.0h Study] Quantitative Methods Intensive Review (2/3) — Crash Deck + 1000-Q #32–#62
+DESCRIPTION:1.25h Quantitative Methods Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #32–#62 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #32–#62)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270428@antigravity.local
+DTSTART;VALUE=DATE:20270428
+SUMMARY:[CFA 4.0h Study] Quantitative Methods Intensive Review (3/3) — Crash Deck + 1000-Q #63–#93
+DESCRIPTION:1.25h Quantitative Methods Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #63–#93 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #63–#93)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270429@antigravity.local
+DTSTART;VALUE=DATE:20270429
+SUMMARY:[CFA 4.0h Study] Economics Intensive Review (1/3) — Crash Deck + 1000-Q #1–#25
+DESCRIPTION:1.25h Economics Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#25 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#25)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270430@antigravity.local
+DTSTART;VALUE=DATE:20270430
+SUMMARY:[CFA 4.0h Study] Economics Intensive Review (2/3) — Crash Deck + 1000-Q #26–#51
+DESCRIPTION:1.25h Economics Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #26–#51 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #26–#51)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270501@antigravity.local
+DTSTART;VALUE=DATE:20270501
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Labor Day (劳动节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270502@antigravity.local
+DTSTART;VALUE=DATE:20270502
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Labor Day (劳动节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270503@antigravity.local
+DTSTART;VALUE=DATE:20270503
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Labor Day (劳动节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270504@antigravity.local
+DTSTART;VALUE=DATE:20270504
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Labor Day (劳动节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270505@antigravity.local
+DTSTART;VALUE=DATE:20270505
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Labor Day (劳动节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270506@antigravity.local
+DTSTART;VALUE=DATE:20270506
+SUMMARY:[CFA 4.0h Study] Economics Intensive Review (3/3) — Crash Deck + 1000-Q #52–#76
+DESCRIPTION:1.25h Economics Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #52–#76 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #52–#76)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270507@antigravity.local
+DTSTART;VALUE=DATE:20270507
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis Intensive Review (1/5) — Crash Deck + 1000-Q #1–#26
+DESCRIPTION:1.25h Financial Statement Analysis Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#26 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#26)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270508@antigravity.local
+DTSTART;VALUE=DATE:20270508
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Financial Statement Analysis 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Financial Statement Analysis (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270509@antigravity.local
+DTSTART;VALUE=DATE:20270509
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Financial Statement Analysis Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Financial Statement Analysis) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270510@antigravity.local
+DTSTART;VALUE=DATE:20270510
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis Intensive Review (2/5) — Crash Deck + 1000-Q #27–#52
+DESCRIPTION:1.25h Financial Statement Analysis Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #27–#52 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #27–#52)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270511@antigravity.local
+DTSTART;VALUE=DATE:20270511
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis Intensive Review (3/5) — Crash Deck + 1000-Q #53–#78
+DESCRIPTION:1.25h Financial Statement Analysis Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #53–#78 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #53–#78)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270512@antigravity.local
+DTSTART;VALUE=DATE:20270512
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis Intensive Review (4/5) — Crash Deck + 1000-Q #79–#104
+DESCRIPTION:1.25h Financial Statement Analysis Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #79–#104 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #79–#104)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270513@antigravity.local
+DTSTART;VALUE=DATE:20270513
+SUMMARY:[CFA 4.0h Study] Financial Statement Analysis Intensive Review (5/5) — Crash Deck + 1000-Q #105–#130
+DESCRIPTION:1.25h Financial Statement Analysis Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #105–#130 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #105–#130)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270514@antigravity.local
+DTSTART;VALUE=DATE:20270514
+SUMMARY:[CFA 4.0h Study] Corporate Issuers Intensive Review (1/3) — Crash Deck + 1000-Q #1–#22
+DESCRIPTION:1.25h Corporate Issuers Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#22 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#22)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270515@antigravity.local
+DTSTART;VALUE=DATE:20270515
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Corporate Issuers 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Corporate Issuers (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270516@antigravity.local
+DTSTART;VALUE=DATE:20270516
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Corporate Issuers Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Corporate Issuers) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270517@antigravity.local
+DTSTART;VALUE=DATE:20270517
+SUMMARY:[CFA 4.0h Study] Corporate Issuers Intensive Review (2/3) — Crash Deck + 1000-Q #23–#45
+DESCRIPTION:1.25h Corporate Issuers Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #23–#45 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #23–#45)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270518@antigravity.local
+DTSTART;VALUE=DATE:20270518
+SUMMARY:[CFA 4.0h Study] Corporate Issuers Intensive Review (3/3) — Crash Deck + 1000-Q #46–#67
+DESCRIPTION:1.25h Corporate Issuers Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #46–#67 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #46–#67)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270519@antigravity.local
+DTSTART;VALUE=DATE:20270519
+SUMMARY:[CFA 4.0h Study] Equity Investments Intensive Review (1/6) — Crash Deck + 1000-Q #1–#26
+DESCRIPTION:1.25h Equity Investments Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#26 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#26)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270520@antigravity.local
+DTSTART;VALUE=DATE:20270520
+SUMMARY:[CFA 4.0h Study] Equity Investments Intensive Review (2/6) — Crash Deck + 1000-Q #27–#51
+DESCRIPTION:1.25h Equity Investments Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #27–#51 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #27–#51)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270521@antigravity.local
+DTSTART;VALUE=DATE:20270521
+SUMMARY:[CFA 4.0h Study] Equity Investments Intensive Review (3/6) — Crash Deck + 1000-Q #52–#77
+DESCRIPTION:1.25h Equity Investments Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #52–#77 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #52–#77)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270522@antigravity.local
+DTSTART;VALUE=DATE:20270522
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Equity Investments 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Equity Investments (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270523@antigravity.local
+DTSTART;VALUE=DATE:20270523
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Equity Investments Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Equity Investments) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270524@antigravity.local
+DTSTART;VALUE=DATE:20270524
+SUMMARY:[CFA 4.0h Study] Equity Investments Intensive Review (4/6) — Crash Deck + 1000-Q #78–#103
+DESCRIPTION:1.25h Equity Investments Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #78–#103 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #78–#103)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270525@antigravity.local
+DTSTART;VALUE=DATE:20270525
+SUMMARY:[CFA 4.0h Study] Equity Investments Intensive Review (5/6) — Crash Deck + 1000-Q #104–#128
+DESCRIPTION:1.25h Equity Investments Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #104–#128 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #104–#128)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270526@antigravity.local
+DTSTART;VALUE=DATE:20270526
+SUMMARY:[CFA 4.0h Study] Equity Investments Intensive Review (6/6) — Crash Deck + 1000-Q #129–#154
+DESCRIPTION:1.25h Equity Investments Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #129–#154 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #129–#154)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270527@antigravity.local
+DTSTART;VALUE=DATE:20270527
+SUMMARY:[CFA 4.0h Study] Fixed Income Intensive Review (1/4) — Crash Deck + 1000-Q #1–#26
+DESCRIPTION:1.25h Fixed Income Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#26 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#26)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270528@antigravity.local
+DTSTART;VALUE=DATE:20270528
+SUMMARY:[CFA 4.0h Study] Fixed Income Intensive Review (2/4) — Crash Deck + 1000-Q #27–#53
+DESCRIPTION:1.25h Fixed Income Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #27–#53 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #27–#53)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270529@antigravity.local
+DTSTART;VALUE=DATE:20270529
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Fixed Income 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Fixed Income (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270530@antigravity.local
+DTSTART;VALUE=DATE:20270530
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Fixed Income Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Fixed Income) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270531@antigravity.local
+DTSTART;VALUE=DATE:20270531
+SUMMARY:[CFA 4.0h Study] Fixed Income Intensive Review (3/4) — Crash Deck + 1000-Q #54–#80
+DESCRIPTION:1.25h Fixed Income Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #54–#80 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #54–#80)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270601@antigravity.local
+DTSTART;VALUE=DATE:20270601
+SUMMARY:[CFA 4.0h Study] Fixed Income Intensive Review (4/4) — Crash Deck + 1000-Q #81–#106
+DESCRIPTION:1.25h Fixed Income Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #81–#106 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #81–#106)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270602@antigravity.local
+DTSTART;VALUE=DATE:20270602
+SUMMARY:[CFA 4.0h Study] Derivatives Intensive Review (1/2) — Crash Deck + 1000-Q #1–#32
+DESCRIPTION:1.25h Derivatives Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#32 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#32)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270603@antigravity.local
+DTSTART;VALUE=DATE:20270603
+SUMMARY:[CFA 4.0h Study] Derivatives Intensive Review (2/2) — Crash Deck + 1000-Q #33–#65
+DESCRIPTION:1.25h Derivatives Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #33–#65 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #33–#65)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270604@antigravity.local
+DTSTART;VALUE=DATE:20270604
+SUMMARY:[CFA 4.0h Study] Alternative Investments Intensive Review (1/2) — Crash Deck + 1000-Q #1–#30
+DESCRIPTION:1.25h Alternative Investments Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#30 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#30)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270605@antigravity.local
+DTSTART;VALUE=DATE:20270605
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Alternative Investments 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Alternative Investments (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270606@antigravity.local
+DTSTART;VALUE=DATE:20270606
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Alternative Investments Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Alternative Investments) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270607@antigravity.local
+DTSTART;VALUE=DATE:20270607
+SUMMARY:[CFA 4.0h Study] Alternative Investments Intensive Review (2/2) — Crash Deck + 1000-Q #31–#61
+DESCRIPTION:1.25h Alternative Investments Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #31–#61 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #31–#61)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270608@antigravity.local
+DTSTART;VALUE=DATE:20270608
+SUMMARY:[CFA 4.0h Study] Portfolio Management Intensive Review (1/4) — Crash Deck + 1000-Q #1–#25
+DESCRIPTION:1.25h Portfolio Management Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#25 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#25)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270609@antigravity.local
+DTSTART;VALUE=DATE:20270609
+SUMMARY:🎉 [CFA Holiday 0h] 🎉 Dragon Boat Festival (端午节) — Statutory Holiday Free (0h)
+DESCRIPTION:Zero study scheduled — enjoy your statutory holiday completely off! (Full Rest Day)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270610@antigravity.local
+DTSTART;VALUE=DATE:20270610
+SUMMARY:[CFA 4.0h Study] Portfolio Management Intensive Review (2/4) — Crash Deck + 1000-Q #26–#50
+DESCRIPTION:1.25h Portfolio Management Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #26–#50 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #26–#50)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270611@antigravity.local
+DTSTART;VALUE=DATE:20270611
+SUMMARY:[CFA 4.0h Study] Portfolio Management Intensive Review (3/4) — Crash Deck + 1000-Q #51–#75
+DESCRIPTION:1.25h Portfolio Management Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #51–#75 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #51–#75)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270612@antigravity.local
+DTSTART;VALUE=DATE:20270612
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Portfolio Management 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Portfolio Management (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270613@antigravity.local
+DTSTART;VALUE=DATE:20270613
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Portfolio Management Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Portfolio Management) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270614@antigravity.local
+DTSTART;VALUE=DATE:20270614
+SUMMARY:[CFA 4.0h Study] Portfolio Management Intensive Review (4/4) — Crash Deck + 1000-Q #76–#100
+DESCRIPTION:1.25h Portfolio Management Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #76–#100 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #76–#100)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270615@antigravity.local
+DTSTART;VALUE=DATE:20270615
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards Intensive Review (1/6) — Crash Deck + 1000-Q #1–#25
+DESCRIPTION:1.25h Ethical & Professional Standards Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #1–#25 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #1–#25)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270616@antigravity.local
+DTSTART;VALUE=DATE:20270616
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards Intensive Review (2/6) — Crash Deck + 1000-Q #26–#49
+DESCRIPTION:1.25h Ethical & Professional Standards Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #26–#49 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #26–#49)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270617@antigravity.local
+DTSTART;VALUE=DATE:20270617
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards Intensive Review (3/6) — Crash Deck + 1000-Q #50–#74
+DESCRIPTION:1.25h Ethical & Professional Standards Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #50–#74 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #50–#74)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270618@antigravity.local
+DTSTART;VALUE=DATE:20270618
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards Intensive Review (4/6) — Crash Deck + 1000-Q #75–#99
+DESCRIPTION:1.25h Ethical & Professional Standards Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #75–#99 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #75–#99)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270619@antigravity.local
+DTSTART;VALUE=DATE:20270619
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Ethical & Professional Standards 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Ethical & Professional Standards (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270620@antigravity.local
+DTSTART;VALUE=DATE:20270620
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Ethical & Professional Standards Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Ethical & Professional Standards) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270621@antigravity.local
+DTSTART;VALUE=DATE:20270621
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards Intensive Review (5/6) — Crash Deck + 1000-Q #100–#123
+DESCRIPTION:1.25h Ethical & Professional Standards Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #100–#123 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #100–#123)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270622@antigravity.local
+DTSTART;VALUE=DATE:20270622
+SUMMARY:[CFA 4.0h Study] Ethical & Professional Standards Intensive Review (6/6) — Crash Deck + 1000-Q #124–#148
+DESCRIPTION:1.25h Ethical & Professional Standards Crash Review Deck & Mindmap Architecture • 2.0h Solve 1000-Q Bank #124–#148 & Inspect Official CFA Solutions • 0.75h Log Weak LOS to Mistake Vault & High-Frequency Concept Cards (Crash Notes + 1000-Q #124–#148)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270623@antigravity.local
+DTSTART;VALUE=DATE:20270623
+SUMMARY:[CFA 4.0h Study] Cross-Topic Mistake Zero-Out & Formula Synthesis (1/7) — Session 1
+DESCRIPTION:2.25h Re-solve All Flagged & Missed Session 1 Questions (Target ≥85% Accuracy) • 1.0h Active Formula Recall & Worked Syllabus Examples • 0.75h TI BA II Plus Speed Drills (TVM\, CF/NPV/IRR\, Duration) (Mistake Vault + 122p Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270624@antigravity.local
+DTSTART;VALUE=DATE:20270624
+SUMMARY:[CFA 4.0h Study] Cross-Topic Mistake Zero-Out & Formula Synthesis (2/7) — Session 1
+DESCRIPTION:2.25h Re-solve All Flagged & Missed Session 1 Questions (Target ≥85% Accuracy) • 1.0h Active Formula Recall & Worked Syllabus Examples • 0.75h TI BA II Plus Speed Drills (TVM\, CF/NPV/IRR\, Duration) (Mistake Vault + 122p Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270625@antigravity.local
+DTSTART;VALUE=DATE:20270625
+SUMMARY:[CFA 4.0h Study] Cross-Topic Mistake Zero-Out & Formula Synthesis (3/7) — Session 1
+DESCRIPTION:2.25h Re-solve All Flagged & Missed Session 1 Questions (Target ≥85% Accuracy) • 1.0h Active Formula Recall & Worked Syllabus Examples • 0.75h TI BA II Plus Speed Drills (TVM\, CF/NPV/IRR\, Duration) (Mistake Vault + 122p Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270626@antigravity.local
+DTSTART;VALUE=DATE:20270626
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Ethical & Professional Standards 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Ethical & Professional Standards (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270627@antigravity.local
+DTSTART;VALUE=DATE:20270627
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Ethical & Professional Standards Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Ethical & Professional Standards) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270628@antigravity.local
+DTSTART;VALUE=DATE:20270628
+SUMMARY:[CFA 4.0h Study] Cross-Topic Mistake Zero-Out & Formula Synthesis (4/7) — Session 2
+DESCRIPTION:2.25h Re-solve All Flagged & Missed Session 2 Questions (Target ≥85% Accuracy) • 1.0h Active Formula Recall & Worked Syllabus Examples • 0.75h TI BA II Plus Speed Drills (TVM\, CF/NPV/IRR\, Duration) (Mistake Vault + 122p Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270629@antigravity.local
+DTSTART;VALUE=DATE:20270629
+SUMMARY:[CFA 4.0h Study] Cross-Topic Mistake Zero-Out & Formula Synthesis (5/7) — Session 2
+DESCRIPTION:2.25h Re-solve All Flagged & Missed Session 2 Questions (Target ≥85% Accuracy) • 1.0h Active Formula Recall & Worked Syllabus Examples • 0.75h TI BA II Plus Speed Drills (TVM\, CF/NPV/IRR\, Duration) (Mistake Vault + 122p Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270630@antigravity.local
+DTSTART;VALUE=DATE:20270630
+SUMMARY:[CFA 4.0h Study] Cross-Topic Mistake Zero-Out & Formula Synthesis (6/7) — Session 2
+DESCRIPTION:2.25h Re-solve All Flagged & Missed Session 2 Questions (Target ≥85% Accuracy) • 1.0h Active Formula Recall & Worked Syllabus Examples • 0.75h TI BA II Plus Speed Drills (TVM\, CF/NPV/IRR\, Duration) (Mistake Vault + 122p Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270701@antigravity.local
+DTSTART;VALUE=DATE:20270701
+SUMMARY:[CFA 4.0h Study] Cross-Topic Mistake Zero-Out & Formula Synthesis (7/7) — Session 2
+DESCRIPTION:2.25h Re-solve All Flagged & Missed Session 2 Questions (Target ≥85% Accuracy) • 1.0h Active Formula Recall & Worked Syllabus Examples • 0.75h TI BA II Plus Speed Drills (TVM\, CF/NPV/IRR\, Duration) (Mistake Vault + 122p Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270702@antigravity.local
+DTSTART;VALUE=DATE:20270702
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 1 · Session 1 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 1 (Ethics\, Quant\, Econ\, FSA\, Corp) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 1-1 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270703@antigravity.local
+DTSTART;VALUE=DATE:20270703
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Ethical & Professional Standards 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Ethical & Professional Standards (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270704@antigravity.local
+DTSTART;VALUE=DATE:20270704
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Ethical & Professional Standards Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Ethical & Professional Standards) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270705@antigravity.local
+DTSTART;VALUE=DATE:20270705
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 1 · Session 2 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 2 (Equity\, Fixed Income\, Deriv\, Alts\, PM) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 1-2 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270706@antigravity.local
+DTSTART;VALUE=DATE:20270706
+SUMMARY:[CFA 4.0h Study] Mock Exam 1 Complete 180-Q Error Audit & Sub-70% Topic Remediation
+DESCRIPTION:2.25h Complete Solution Audit (Q46–Q90 of Both Sessions) • 1.75h Trace Weak Concepts in Study Hub & Knowledge Graph (Mock 1 Solutions & Knowledge Graph)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270707@antigravity.local
+DTSTART;VALUE=DATE:20270707
+SUMMARY:[CFA 4.0h Study] Post-Mock 1 Targeted LOS Drill (FSA\, Fixed Income\, Equity\, Quant & Ethics)
+DESCRIPTION:2.0h 45-Q Custom Weak-Topic CBT Sprint • 1.25h Formula Sheet & Accounting/Bond Valuation Traps • 0.75h Ethics Standards I–VII Vignettes (Mistake Vault + High-Frequency 100)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270708@antigravity.local
+DTSTART;VALUE=DATE:20270708
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 2 · Session 1 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 1 (Ethics\, Quant\, Econ\, FSA\, Corp) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 2-1 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270709@antigravity.local
+DTSTART;VALUE=DATE:20270709
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 2 · Session 2 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 2 (Equity\, Fixed Income\, Deriv\, Alts\, PM) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 2-2 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270710@antigravity.local
+DTSTART;VALUE=DATE:20270710
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Targeted High-Weight Remediation 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Targeted High-Weight Remediation (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270711@antigravity.local
+DTSTART;VALUE=DATE:20270711
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Targeted High-Weight Remediation Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Targeted High-Weight Remediation) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270712@antigravity.local
+DTSTART;VALUE=DATE:20270712
+SUMMARY:[CFA 4.0h Study] Mock Exam 2 Complete 180-Q Error Audit & Sub-70% Topic Remediation
+DESCRIPTION:2.25h Complete Solution Audit (Q46–Q90 of Both Sessions) • 1.75h Trace Weak Concepts in Study Hub & Knowledge Graph (Mock 2 Solutions & Knowledge Graph)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270713@antigravity.local
+DTSTART;VALUE=DATE:20270713
+SUMMARY:[CFA 4.0h Study] Post-Mock 2 Targeted LOS Drill (FSA\, Fixed Income\, Equity\, Quant & Ethics)
+DESCRIPTION:2.0h 45-Q Custom Weak-Topic CBT Sprint • 1.25h Formula Sheet & Accounting/Bond Valuation Traps • 0.75h Ethics Standards I–VII Vignettes (Mistake Vault + High-Frequency 100)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270714@antigravity.local
+DTSTART;VALUE=DATE:20270714
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 3 · Session 1 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 1 (Ethics\, Quant\, Econ\, FSA\, Corp) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 3-1 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270715@antigravity.local
+DTSTART;VALUE=DATE:20270715
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 3 · Session 2 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 2 (Equity\, Fixed Income\, Deriv\, Alts\, PM) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 3-2 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270716@antigravity.local
+DTSTART;VALUE=DATE:20270716
+SUMMARY:[CFA 4.0h Study] Mock Exam 3 Complete 180-Q Error Audit & Sub-70% Topic Remediation
+DESCRIPTION:2.25h Complete Solution Audit (Q46–Q90 of Both Sessions) • 1.75h Trace Weak Concepts in Study Hub & Knowledge Graph (Mock 3 Solutions & Knowledge Graph)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270717@antigravity.local
+DTSTART;VALUE=DATE:20270717
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Targeted High-Weight Remediation 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Targeted High-Weight Remediation (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270718@antigravity.local
+DTSTART;VALUE=DATE:20270718
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Targeted High-Weight Remediation Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Targeted High-Weight Remediation) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270719@antigravity.local
+DTSTART;VALUE=DATE:20270719
+SUMMARY:[CFA 4.0h Study] Post-Mock 3 Targeted LOS Drill (FSA\, Fixed Income\, Equity\, Quant & Ethics)
+DESCRIPTION:2.0h 45-Q Custom Weak-Topic CBT Sprint • 1.25h Formula Sheet & Accounting/Bond Valuation Traps • 0.75h Ethics Standards I–VII Vignettes (Mistake Vault + High-Frequency 100)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270720@antigravity.local
+DTSTART;VALUE=DATE:20270720
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 4 · Session 1 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 1 (Ethics\, Quant\, Econ\, FSA\, Corp) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 4-1 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270721@antigravity.local
+DTSTART;VALUE=DATE:20270721
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 4 · Session 2 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 2 (Equity\, Fixed Income\, Deriv\, Alts\, PM) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 4-2 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270722@antigravity.local
+DTSTART;VALUE=DATE:20270722
+SUMMARY:[CFA 4.0h Study] Mock Exam 4 Complete 180-Q Error Audit & Sub-70% Topic Remediation
+DESCRIPTION:2.25h Complete Solution Audit (Q46–Q90 of Both Sessions) • 1.75h Trace Weak Concepts in Study Hub & Knowledge Graph (Mock 4 Solutions & Knowledge Graph)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270723@antigravity.local
+DTSTART;VALUE=DATE:20270723
+SUMMARY:[CFA 4.0h Study] Post-Mock 4 Targeted LOS Drill (FSA\, Fixed Income\, Equity\, Quant & Ethics)
+DESCRIPTION:2.0h 45-Q Custom Weak-Topic CBT Sprint • 1.25h Formula Sheet & Accounting/Bond Valuation Traps • 0.75h Ethics Standards I–VII Vignettes (Mistake Vault + High-Frequency 100)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270724@antigravity.local
+DTSTART;VALUE=DATE:20270724
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Targeted High-Weight Remediation 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Targeted High-Weight Remediation (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270725@antigravity.local
+DTSTART;VALUE=DATE:20270725
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Targeted High-Weight Remediation Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Targeted High-Weight Remediation) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270726@antigravity.local
+DTSTART;VALUE=DATE:20270726
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 5 · Session 1 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 1 (Ethics\, Quant\, Econ\, FSA\, Corp) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 5-1 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270727@antigravity.local
+DTSTART;VALUE=DATE:20270727
+SUMMARY:[CFA 4.0h Study] Full CBT Mock Exam 5 · Session 2 (90 MCQs / 135m Timed) + Diagnostics
+DESCRIPTION:2.25h Strict Timed Prometric CBT Session 2 (Equity\, Fixed Income\, Deriv\, Alts\, PM) • 1.75h Line-by-Line Review of Q1–Q45 Official Solutions (Mock 5-2 (Q1–Q90))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270728@antigravity.local
+DTSTART;VALUE=DATE:20270728
+SUMMARY:[CFA 4.0h Study] Mock Exam 5 Complete 180-Q Error Audit & Sub-70% Topic Remediation
+DESCRIPTION:2.25h Complete Solution Audit (Q46–Q90 of Both Sessions) • 1.75h Trace Weak Concepts in Study Hub & Knowledge Graph (Mock 5 Solutions & Knowledge Graph)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270729@antigravity.local
+DTSTART;VALUE=DATE:20270729
+SUMMARY:[CFA 4.0h Study] Post-Mock 5 Targeted LOS Drill (FSA\, Fixed Income\, Equity\, Quant & Ethics)
+DESCRIPTION:2.0h 45-Q Custom Weak-Topic CBT Sprint • 1.25h Formula Sheet & Accounting/Bond Valuation Traps • 0.75h Ethics Standards I–VII Vignettes (Mistake Vault + High-Frequency 100)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270730@antigravity.local
+DTSTART;VALUE=DATE:20270730
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #1 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270731@antigravity.local
+DTSTART;VALUE=DATE:20270731
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Targeted High-Weight Remediation 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Targeted High-Weight Remediation (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270801@antigravity.local
+DTSTART;VALUE=DATE:20270801
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Targeted High-Weight Remediation Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Targeted High-Weight Remediation) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270802@antigravity.local
+DTSTART;VALUE=DATE:20270802
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #2 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270803@antigravity.local
+DTSTART;VALUE=DATE:20270803
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #3 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270804@antigravity.local
+DTSTART;VALUE=DATE:20270804
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #4 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270805@antigravity.local
+DTSTART;VALUE=DATE:20270805
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #5 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270806@antigravity.local
+DTSTART;VALUE=DATE:20270806
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #6 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270807@antigravity.local
+DTSTART;VALUE=DATE:20270807
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Targeted High-Weight Remediation 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Targeted High-Weight Remediation (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270808@antigravity.local
+DTSTART;VALUE=DATE:20270808
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Spaced Review (1.5h\, No New Chapters) — Targeted High-Weight Remediation Flashcards & Formula Check
+DESCRIPTION:0.75h Bilingual Technical Term Flashcards (Targeted High-Weight Remediation) • 0.75h Light Review of Key Equations & Starred Questions (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270809@antigravity.local
+DTSTART;VALUE=DATE:20270809
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #7 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270810@antigravity.local
+DTSTART;VALUE=DATE:20270810
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #8 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270811@antigravity.local
+DTSTART;VALUE=DATE:20270811
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #9 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270812@antigravity.local
+DTSTART;VALUE=DATE:20270812
+SUMMARY:[CFA 4.0h Study] Pre-Exam Peak Lock Day #10 — Mistake Vault Zero-Out + Formula & Concept Recall
+DESCRIPTION:2.0h Re-drill All Remaining Mistake Vault & Saved Questions • 1.25h Formula Sheet Cold-Write • 0.75h Ethics Case Vignettes (Mistake Vault + Top 100 + Formula Sheet)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270813@antigravity.local
+DTSTART;VALUE=DATE:20270813
+SUMMARY:[CFA 4.0h Study] Final Weekday Lock — Ethics Standards I–VII\, GIPS Red-Lines\, Core Equations & Exam Gear
+DESCRIPTION:1.5h Rapid Scan of Master Formula Sheet • 1.5h Ethics & GIPS Decision Rules • 1.0h Verify International Passport\, Prometric Appointment & TI BA II Plus Reset (Formula Sheet + Passport + TI BA II Plus)
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-20270814@antigravity.local
+DTSTART;VALUE=DATE:20270814
+SUMMARY:[CFA 1.5h Weekend Drill] Weekend Light Drill (1.5h\, No New Chapters) — Final Exam Readiness & Ethics Lock 25-Q Quiz & Mistake Review
+DESCRIPTION:1.0h Light 25-Question Practice Quiz on Final Exam Readiness & Ethics Lock (No New Lectures) • 0.5h Review This Week's Missed Questions in Mistake Vault (25-Q Drill + Mistake Vault (No New Chapters))
+END:VEVENT
+BEGIN:VEVENT
+UID:cfal1v2-exam-20270815@antigravity.local
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270823
+SUMMARY:🏆 CFA Level I Official Exam Window (Aug 15–22, 2027)
+DESCRIPTION:Session 1 (135m, 90 MCQs) + Break + Session 2 (135m, 90 MCQs). Bring valid Passport & TI BA II Plus.
+END:VEVENT
+END:VCALENDAR

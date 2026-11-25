@@ -1,0 +1,5 @@
+library_pdfs/
+public/downloads/CFA_L1_Formula_Sheet.pdf
+__pycache__/
+*.pyc
+.DS_Store

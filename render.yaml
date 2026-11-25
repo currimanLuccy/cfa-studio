@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: cfa-level1-aug2027-studio
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 10000

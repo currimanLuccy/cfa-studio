@@ -1,0 +1,10 @@
+{
+  "name": "cfa-level1-aug2027-prep",
+  "version": "1.0.0",
+  "description": "CFA Level I August 2027 Study Planner & Prometric CBT Mock Exam Progressive Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
