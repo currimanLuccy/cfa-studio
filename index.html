@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CFA Level I Studio · Study Hub, Knowledge Graph &amp; CBT Mocks</title>
+  <meta name="description" content="English-first CFA Level I August 2027 Learning Platform with inline Chinese financial term annotations, 45 integrated courseware & textbook PDFs, SQLite FTS5 + Neo4j Knowledge Graph, and 1,900 CBT questions." />
+
+  <!-- iPhone / iOS Home Screen Native PWA Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CFA L1 Studio" />
+  <meta name="theme-color" content="#13233b" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Mobile iPhone Header -->
+  <header class="mobile-topbar" id="mobile-topbar">
+    <div class="mobile-brand">
+      <img src="/apple-touch-icon.png" alt="CFA Level 1 Crest" />
+      <span class="mobile-brand-text">CFA L1 Studio</span>
+    </div>
+    <div class="mobile-top-actions">
+      <button type="button" class="icon-chip-btn" id="mobile-term-btn" title="Cycle Chinese Term Annotation Mode">CN: Inline</button>
+      <button type="button" class="icon-chip-btn" id="mobile-calc-btn" aria-label="Open Financial Calculator">BA II+</button>
+      <button type="button" class="icon-chip-btn" id="mobile-theme-btn" aria-label="Toggle Theme">◐</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Desktop Left Navigation Rail -->
+    <aside class="side-rail" aria-label="Primary Navigation">
+      <div class="brand-lockup">
+        <img src="/apple-touch-icon.png" alt="CFA Level 1 App Icon" />
+        <div>
+          <div class="brand-title">CFA Level I Studio</div>
+          <div class="brand-sub">Aug 2027 · English + CN Terms</div>
+        </div>
+      </div>
+
+      <!-- Global Technical Term Chinese Annotation Toggle -->
+      <div style="margin-bottom: 14px; padding: 0 4px;">
+        <div style="font-size: 11px; color: var(--text-rail-muted); font-weight: 600; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em;">
+          Technical Term Annotations
+        </div>
+        <div class="term-mode-pill" style="width: 100%;" id="desktop-term-modes">
+          <button type="button" class="term-mode-opt active" data-tmode="inline" style="flex:1;">Inline 中文</button>
+          <button type="button" class="term-mode-opt" data-tmode="tap" style="flex:1;">Tap/Hover</button>
+          <button type="button" class="term-mode-opt" data-tmode="off" style="flex:1;">Pure EN</button>
+        </div>
+      </div>
+
+      <nav class="rail-nav" id="desktop-nav">
+        <button type="button" class="rail-btn active" data-view="schedule" id="nav-schedule">
+          <span class="rail-btn-left"><span>📅</span> <span>Study Plan</span></span>
+          <span class="rail-badge" id="badge-sched-pct">0%</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="hub" id="nav-hub">
+          <span class="rail-btn-left"><span>📚</span> <span>Study Hub</span></span>
+          <span class="rail-badge">45 PDFs</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="mocks" id="nav-mocks">
+          <span class="rail-btn-left"><span>⏱</span> <span>CBT Mocks</span></span>
+          <span class="rail-badge">900Q</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="q1000" id="nav-q1000">
+          <span class="rail-btn-left"><span>📘</span> <span>1000-Q Bank</span></span>
+          <span class="rail-badge" id="badge-q1000-done">1000Q</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="mistakes" id="nav-mistakes">
+          <span class="rail-btn-left"><span>🎯</span> <span>Mistake Vault</span></span>
+          <span class="rail-badge" id="badge-mistakes-cnt">0</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="graph" id="nav-graph">
+          <span class="rail-btn-left"><span>🕸</span> <span>Graph &amp; SQL DB</span></span>
+          <span class="rail-badge">FTS5</span>
+        </button>
+        <button type="button" class="rail-btn" data-view="toolkit" id="nav-toolkit">
+          <span class="rail-btn-left"><span>🧭</span> <span>Flashcards &amp; Tools</span></span>
+          <span class="rail-badge">2303</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="rail-action-row">
+          <button type="button" class="rail-util-btn" id="desktop-calc-btn">🧮 TI BA II+</button>
+          <button type="button" class="rail-util-btn" id="desktop-theme-btn">◐ Theme</button>
+        </div>
+        <button type="button" class="rail-util-btn" id="desktop-ios-btn">📱 iPhone / Colab / Sync</button>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic Stage -->
+    <main class="main-stage">
+      <div class="stage-container" id="stage-root">
+        <div class="surface-panel" id="initial-loader">
+          <div class="eyebrow">Initializing CFA Level I Knowledge Studio</div>
+          <h1 class="page-title">Loading Curriculum, 45 Courseware Decks, Graph DB &amp; 1,900 Questions…</h1>
+          <p class="page-desc">Connecting to SQLite FTS5, 2,303 bilingual technical terms, and your August 2027 study plan.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile iPhone Bottom Tab Bar -->
+  <nav class="mobile-tabbar" id="mobile-nav" aria-label="Mobile Bottom Navigation">
+    <button type="button" class="tab-item active" data-view="schedule" id="mnav-schedule">
+      <span class="tab-icon">📅</span>
+      <span>Plan</span>
+    </button>
+    <button type="button" class="tab-item" data-view="hub" id="mnav-hub">
+      <span class="tab-icon">📚</span>
+      <span>Study</span>
+    </button>
+    <button type="button" class="tab-item" data-view="mocks" id="mnav-mocks">
+      <span class="tab-icon">⏱</span>
+      <span>Mocks</span>
+    </button>
+    <button type="button" class="tab-item" data-view="q1000" id="mnav-q1000">
+      <span class="tab-icon">📘</span>
+      <span>Q-Bank</span>
+    </button>
+    <button type="button" class="tab-item" data-view="graph" id="mnav-graph">
+      <span class="tab-icon">🕸</span>
+      <span>Graph DB</span>
+    </button>
+    <button type="button" class="tab-item" data-view="mistakes" id="mnav-mistakes">
+      <span class="tab-icon">🎯</span>
+      <span>Vault</span>
+    </button>
+  </nav>
+
+  <!-- Floating Bilingual Financial Term Inspector Modal -->
+  <div class="modal-backdrop" id="term-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="term-modal-title">
+    <div class="calc-modal" style="max-width: 480px;">
+      <div class="panel-head" style="margin-bottom: 8px;">
+        <div>
+          <div class="eyebrow" id="term-modal-subj">CFA Technical Term</div>
+          <h2 class="panel-title" id="term-modal-title">Term</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="term-close-btn">✕</button>
+      </div>
+      <div id="term-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating TI BA II Plus Financial Calculator Modal -->
+  <div class="modal-backdrop" id="calc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calc-modal-title">
+    <div class="calc-modal">
+      <div class="panel-head" style="margin-bottom: 10px;">
+        <div>
+          <div class="eyebrow">CFA Designated Calculator Worksheet</div>
+          <h2 class="panel-title" id="calc-modal-title">TI BA II Plus · TVM &amp; Cash Flow</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="calc-close-btn">✕ Close</button>
+      </div>
+
+      <div class="subtabs" id="calc-mode-tabs" style="margin-bottom: 12px;">
+        <button type="button" class="subtab-btn active" data-calcmode="tvm">TVM (N · I/Y · PV · PMT · FV)</button>
+        <button type="button" class="subtab-btn" data-calcmode="cf">CF / NPV / IRR</button>
+      </div>
+
+      <div id="calc-body-root"></div>
+    </div>
+  </div>
+
+  <!-- iPhone PWA, Colab GPU Sync & Backup Modal -->
+  <div class="modal-backdrop" id="ios-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+    <div class="calc-modal" style="max-width: 520px;">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">iPhone PWA · Colab GPU OCR · Neo4j</div>
+          <h2 class="panel-title" id="ios-modal-title">Mobile Setup, Colab Sync &amp; Exports</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="ios-close-btn">✕ Close</button>
+      </div>
+      <div style="font-size: 13.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 12px;">
+        <p style="margin: 0;"><strong>1. Install on iPhone Home Screen:</strong><br/>Open in <strong>iPhone Safari</strong> → tap <strong>Share</strong> → <strong>“Add to Home Screen”</strong> for full-screen standalone mode with safe-area navigation.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a href="/downloads/CFA_L1_Aug2027_Schedule.ics" class="btn btn-primary btn-sm">📅 Sync Apple Calendar (.ics)</a>
+          <a href="/downloads/CFA_L1_Aug2027_Schedule.csv" class="btn btn-sm">📊 Schedule (.csv)</a>
+          <a href="/downloads/cfa_neo4j_graph.cypher" class="btn btn-sm">🕸 Neo4j Graph (.cypher)</a>
+        </div>
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); width: 100%; margin: 2px 0;" />
+        <p style="margin: 0;"><strong>2. Google Colab GPU Batch OCR Pipeline:</strong><br/>A turnkey T4-GPU notebook (<code>CFA_L1_Colab_GPU_OCR_and_Graph_Builder.ipynb</code>) has been uploaded directly to your <code>CFA_level1</code> Google Drive folder. Run it on Colab GPU to batch-OCR all ~6,200 scanned textbook/slide pages, then click below to pull the OCR pack straight into SQLite FTS5:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-sync-colab">☁ Sync Colab OCR Pack from Drive</button>
+          <a href="/downloads/CFA_L1_Colab_GPU_OCR_and_Graph_Builder.ipynb" class="btn btn-sm">⬇ Notebook (.ipynb)</a>
+        </div>
+        <div id="colab-sync-status" style="font-size: 12.5px; color: var(--brand);"></div>
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); width: 100%; margin: 2px 0;" />
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-sm" id="btn-export-json">⬇ Export Progress JSON</button>
+          <label class="btn btn-sm" style="cursor: pointer;">
+            ⬆ Import Progress JSON
+            <input type="file" id="input-import-json" accept=".json" style="display: none;" />
+          </label>
+          <button type="button" class="btn btn-sm" id="btn-jump-flashcards">🔤 Open 2,303 Flashcards</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
