@@ -11,21 +11,21 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CFA L1 Studio" />
   <meta name="theme-color" content="#13233b" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <!-- Mobile iPhone Header -->
   <header class="mobile-topbar" id="mobile-topbar">
     <div class="mobile-brand">
-      <img src="/apple-touch-icon.png" alt="CFA Level 1 Crest" />
+      <img src="./apple-touch-icon.png" alt="CFA Level 1 Crest" />
       <span class="mobile-brand-text">CFA L1 Studio</span>
     </div>
     <div class="mobile-top-actions">
@@ -39,7 +39,7 @@
     <!-- Desktop Left Navigation Rail -->
     <aside class="side-rail" aria-label="Primary Navigation">
       <div class="brand-lockup">
-        <img src="/apple-touch-icon.png" alt="CFA Level 1 App Icon" />
+        <img src="./apple-touch-icon.png" alt="CFA Level 1 App Icon" />
         <div>
           <div class="brand-title">CFA Level I Studio</div>
           <div class="brand-sub">Aug 2027 · English + CN Terms</div>
@@ -185,15 +185,15 @@
       <div style="font-size: 13.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 12px;">
         <p style="margin: 0;"><strong>1. Install on iPhone Home Screen:</strong><br/>Open in <strong>iPhone Safari</strong> → tap <strong>Share</strong> → <strong>“Add to Home Screen”</strong> for full-screen standalone mode with safe-area navigation.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <a href="/downloads/CFA_L1_Aug2027_Schedule.ics" class="btn btn-primary btn-sm">📅 Sync Apple Calendar (.ics)</a>
-          <a href="/downloads/CFA_L1_Aug2027_Schedule.csv" class="btn btn-sm">📊 Schedule (.csv)</a>
-          <a href="/downloads/cfa_neo4j_graph.cypher" class="btn btn-sm">🕸 Neo4j Graph (.cypher)</a>
+          <a href="./downloads/CFA_L1_Aug2027_Schedule.ics" class="btn btn-primary btn-sm">📅 Sync Apple Calendar (.ics)</a>
+          <a href="./downloads/CFA_L1_Aug2027_Schedule.csv" class="btn btn-sm">📊 Schedule (.csv)</a>
+          <a href="./downloads/cfa_neo4j_graph.cypher" class="btn btn-sm">🕸 Neo4j Graph (.cypher)</a>
         </div>
         <hr style="border: none; border-top: 1px solid var(--border-subtle); width: 100%; margin: 2px 0;" />
         <p style="margin: 0;"><strong>2. Google Colab GPU Batch OCR Pipeline:</strong><br/>A turnkey T4-GPU notebook (<code>CFA_L1_Colab_GPU_OCR_and_Graph_Builder.ipynb</code>) has been uploaded directly to your <code>CFA_level1</code> Google Drive folder. Run it on Colab GPU to batch-OCR all ~6,200 scanned textbook/slide pages, then click below to pull the OCR pack straight into SQLite FTS5:</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
           <button type="button" class="btn btn-primary btn-sm" id="btn-sync-colab">☁ Sync Colab OCR Pack from Drive</button>
-          <a href="/downloads/CFA_L1_Colab_GPU_OCR_and_Graph_Builder.ipynb" class="btn btn-sm">⬇ Notebook (.ipynb)</a>
+          <a href="./downloads/CFA_L1_Colab_GPU_OCR_and_Graph_Builder.ipynb" class="btn btn-sm">⬇ Notebook (.ipynb)</a>
         </div>
         <div id="colab-sync-status" style="font-size: 12.5px; color: var(--brand);"></div>
         <hr style="border: none; border-top: 1px solid var(--border-subtle); width: 100%; margin: 2px 0;" />
@@ -209,6 +209,6 @@
     </div>
   </div>
 
-  <script src="/app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
