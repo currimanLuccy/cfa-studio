@@ -1,26 +1,27 @@
 {
-  "name": "CFA Level I · Aug 2027 Prep & CBT Mock",
-  "short_name": "CFA L1 Prep",
-  "description": "CFA Level I August 2027 4h/Day Study Schedule, 1000-Question Bank, 5 Full CBT Mock Exams & Financial Calculator",
-  "start_url": "/",
+  "name": "CFA Level I Studio · Aug 2027",
+  "short_name": "CFA L1 Studio",
+  "description": "CFA Level I August 2027 English-First Study Hub, 9,300-Page OCR Knowledge Graph & 1,900-Question CBT Simulator",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0d131d",
   "theme_color": "#13233b",
   "icons": [
     {
-      "src": "/apple-touch-icon.png",
+      "src": "./apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

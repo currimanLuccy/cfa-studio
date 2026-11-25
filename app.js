@@ -20,7 +20,28 @@
     termByPhrase: new Map(),
     termById: new Map(),
     termRegex: null,
+    graphBundle: null,
+    ocrIndex: null,
+    hasBackendApi: true,
   };
+
+  async function ensureGraphBundle() {
+    if (DB.graphBundle) return DB.graphBundle;
+    try {
+      const r = await fetch('./data/graph_bundle.json');
+      if (r.ok) DB.graphBundle = await r.json();
+    } catch (_) {}
+    return DB.graphBundle;
+  }
+
+  async function ensureOcrIndex() {
+    if (DB.ocrIndex) return DB.ocrIndex;
+    try {
+      const r = await fetch('./data/ocr_index.json');
+      if (r.ok) DB.ocrIndex = await r.json();
+    } catch (_) {}
+    return DB.ocrIndex || [];
+  }
 
   let State = {
     theme: localStorage.getItem('cfa_theme') || 'light',
@@ -128,7 +149,7 @@
     updateBadges();
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => {
-      fetch('/api/state', {
+      fetch('./api/state', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(State),
@@ -226,8 +247,14 @@
     backdrop.classList.add('open');
 
     try {
-      const r = await fetch(`/api/term-links?id=${encodeURIComponent(v.id)}`);
-      const d = await r.json();
+      let d = { questions: [], slides: [] };
+      if (DB.hasBackendApi) {
+        const r = await fetch(`./api/term-links?id=${encodeURIComponent(v.id)}`);
+        if (r.ok) d = await r.json();
+      } else {
+        const gb = await ensureGraphBundle();
+        if (gb && gb.termLinks && gb.termLinks[v.id]) d = gb.termLinks[v.id];
+      }
       const qHost = document.getElementById('term-linked-qs');
       if (!qHost) return;
       const hasSlides = d.slides && d.slides.length > 0;
@@ -308,9 +335,18 @@
   async function init() {
     loadLocalState();
     applyTheme(State.theme || 'light');
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    try {
+      const hr = await fetch('./api/health');
+      DB.hasBackendApi = hr.ok && (hr.headers.get('content-type') || '').includes('json');
+    } catch (_) {
+      DB.hasBackendApi = false;
+    }
 
     try {
-      const sr = await fetch('/api/state');
+      const sr = await fetch('./api/state');
       if (sr.ok) {
         const remote = await sr.json();
         if (remote && Object.keys(remote).length && !Object.keys(State.qHistory).length && !Object.keys(State.completedDays).length) {
@@ -323,12 +359,12 @@
     setTermMode(State.termMode || 'inline');
 
     const [schedR, docR, vocR, kpR, qR, mR] = await Promise.all([
-      fetch('/data/schedule.json'),
-      fetch('/data/documents.json'),
-      fetch('/data/vocab.json'),
-      fetch('/data/top100.json'),
-      fetch('/data/q1000.json'),
-      fetch('/data/mocks.json'),
+      fetch('./data/schedule.json'),
+      fetch('./data/documents.json'),
+      fetch('./data/vocab.json'),
+      fetch('./data/top100.json'),
+      fetch('./data/q1000.json'),
+      fetch('./data/mocks.json'),
     ]);
 
     if (schedR.ok) DB.schedule = await schedR.json();
@@ -580,8 +616,8 @@
           <p class="page-desc"><strong>Weekdays (Mon–Fri): 4.0h</strong> Core Courseware &amp; Chapters · <strong>Weekends (Sat–Sun): 1.5h</strong> Light Question Drill &amp; Flashcard Review Only (No New Chapters) · <strong>21 Chinese Statutory Holidays: 0h</strong> Full Rest.</p>
         </div>
         <div class="header-actions">
-          <a href="/downloads/CFA_L1_Aug2027_Schedule.ics" class="btn btn-primary">📅 Sync iPhone Calendar (.ics)</a>
-          <a href="/downloads/CFA_L1_Aug2027_Schedule.csv" class="btn">📊 Export CSV</a>
+          <a href="./downloads/CFA_L1_Aug2027_Schedule.ics" class="btn btn-primary">📅 Sync iPhone Calendar (.ics)</a>
+          <a href="./downloads/CFA_L1_Aug2027_Schedule.csv" class="btn">📊 Export CSV</a>
         </div>
       </div>
 
@@ -943,7 +979,7 @@
               </div>
 
               <div class="slide-viewport ${UI.hubZoom ? 'zoomed' : ''} ${UI.hubInvertDark ? 'invert-dark' : ''}" id="hub-slide-box">
-                <img id="hub-slide-img" src="/api/pdf/page?doc=${encodeURIComponent(activeDoc.id)}&page=${UI.hubPage}&dpi=${UI.hubZoom ? 170 : 135}" alt="Slide Page ${UI.hubPage}" />
+                <img id="hub-slide-img" src="./api/pdf/page?doc=${encodeURIComponent(activeDoc.id)}&page=${UI.hubPage}&dpi=${UI.hubZoom ? 170 : 135}" alt="Slide Page ${UI.hubPage}" />
               </div>
 
               ${UI.hubOcrText ? `
@@ -1103,11 +1139,17 @@
       UI.hubOcrLoading = true;
       render();
       try {
-        const r = await fetch(`/api/pdf/ocr?doc=${encodeURIComponent(activeDoc.id)}&page=${UI.hubPage}`);
-        const d = await r.json();
-        UI.hubOcrText = d.text || '(No text detected on this visual slide.)';
+        if (DB.hasBackendApi) {
+          const r = await fetch(`./api/pdf/ocr?doc=${encodeURIComponent(activeDoc.id)}&page=${UI.hubPage}`);
+          const d = await r.json();
+          UI.hubOcrText = d.text || '(No text detected on this visual slide.)';
+        } else {
+          const idx = await ensureOcrIndex();
+          const hit = idx.find(row => row[0] === activeDoc.id && row[1] === UI.hubPage);
+          UI.hubOcrText = hit ? hit[4] : '(No pre-indexed OCR text for this page number.)';
+        }
       } catch (err) {
-        UI.hubOcrText = 'OCR request failed: ' + err.message;
+        UI.hubOcrText = 'OCR lookup failed: ' + err.message;
       }
       UI.hubOcrLoading = false;
       render();
@@ -1131,7 +1173,7 @@
           <p class="page-desc">Explore cross-topic links between <strong>Subjects → Modules → Technical Terms → Practice Questions &amp; Courseware</strong>, run full-text FTS5 searches, execute SQL queries, or export to Neo4j.</p>
         </div>
         <div class="header-actions">
-          <a href="/downloads/cfa_neo4j_graph.cypher" class="btn">🕸 Export Neo4j (.cypher)</a>
+          <a href="./downloads/cfa_neo4j_graph.cypher" class="btn">🕸 Export Neo4j (.cypher)</a>
           <button type="button" class="btn btn-primary" id="kg-open-colab-modal">☁ Colab GPU OCR Sync</button>
         </div>
       </div>
@@ -1198,8 +1240,14 @@
       renderForceGraphSubstage(sub);
     });
 
-    const resp = await fetch(`/api/graph?subject=${encodeURIComponent(UI.kgSubj)}`);
-    const graphData = await resp.json();
+    let graphData = { nodes: [], edges: [] };
+    if (DB.hasBackendApi) {
+      const resp = await fetch(`./api/graph?subject=${encodeURIComponent(UI.kgSubj)}`);
+      if (resp.ok) graphData = await resp.json();
+    } else {
+      const gb = await ensureGraphBundle();
+      if (gb && gb.subgraphs && gb.subgraphs[UI.kgSubj]) graphData = gb.subgraphs[UI.kgSubj];
+    }
     mountInteractiveCanvasGraph(document.getElementById('kg-canvas'), graphData);
   }
 
@@ -1416,8 +1464,52 @@
       UI.ftsType = tVal;
       const host = document.getElementById('fts-results-host');
       if (!qVal) { host.innerHTML = '<div style="color: var(--text-muted);">Type any English or Chinese finance term, formula, or topic above.</div>'; return; }
-      const r = await fetch(`/api/search?q=${encodeURIComponent(qVal)}&type=${encodeURIComponent(tVal)}`);
-      const d = await r.json();
+      let d = { results: [] };
+      if (DB.hasBackendApi) {
+        const r = await fetch(`./api/search?q=${encodeURIComponent(qVal)}&type=${encodeURIComponent(tVal)}`);
+        if (r.ok) d = await r.json();
+      } else {
+        const termsLow = qVal.toLowerCase().split(/\s+/).filter(Boolean);
+        const matchesAll = txt => termsLow.every(tok => txt.includes(tok));
+        const res = [];
+        if (tVal === 'all' || tVal === 'Term') {
+          for (const v of DB.vocab) {
+            const hay = `${v.termEn} ${v.termZh} ${v.definitionZh}`.toLowerCase();
+            if (matchesAll(hay)) {
+              res.push({ id: `term:${v.id}`, type: 'Term', subjectCode: v.subjectCode, title: `${v.termEn} · ${v.termZh}`, snippet: v.definitionZh });
+              if (res.length >= 25) break;
+            }
+          }
+        }
+        if ((tVal === 'all' || tVal === 'Module') && DB.schedule) {
+          for (const c of DB.schedule.curriculum) {
+            for (const m of c.modules) {
+              if (matchesAll(`${m.titleEn} ${m.titleOriginal} ${(m.subtopics||[]).join(' ')}`.toLowerCase())) {
+                res.push({ id: m.id, type: 'Module', subjectCode: c.code, title: m.titleEn, snippet: `${c.en} · Slides p.${m.startPage}–${m.endPage}` });
+              }
+            }
+          }
+        }
+        if (tVal === 'all' || tVal === 'Question') {
+          for (const q of DB.byId.values()) {
+            const stem = q.blocks.map(b => b.content || '').join(' ');
+            if (matchesAll(`${stem} ${q.options.A} ${q.options.B} ${q.options.C}`.toLowerCase())) {
+              res.push({ id: `q:${q.id}`, type: 'Question', subjectCode: q.subjectCode, title: `[${q.subjectEn}] ${q.source.toUpperCase()} #${q.num}`, snippet: stem.slice(0, 180) });
+              if (res.length >= 35) break;
+            }
+          }
+        }
+        if (tVal === 'all' || tVal === 'CoursePage') {
+          const ocrIdx = await ensureOcrIndex();
+          for (const row of ocrIdx) {
+            if (matchesAll(`${row[3]} ${row[4]}`.toLowerCase())) {
+              res.push({ id: `page:${row[0]}:${row[1]}`, type: 'CoursePage', subjectCode: row[2], title: `${row[3]} — Page ${row[1]}`, snippet: row[4].slice(0, 200) });
+              if (res.length >= 45) break;
+            }
+          }
+        }
+        d.results = res.slice(0, 45);
+      }
       if (!d.results || !d.results.length) {
         host.innerHTML = '<div style="color: var(--text-muted);">No matches found.</div>';
         return;
@@ -1510,12 +1602,25 @@
       UI.sqlQuery = document.getElementById('sql-textarea').value;
       const out = document.getElementById('sql-output-host');
       out.innerHTML = 'Executing…';
-      const r = await fetch('/api/sql', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sql: UI.sqlQuery }),
-      });
-      const d = await r.json();
+      let d = null;
+      if (DB.hasBackendApi) {
+        const r = await fetch('./api/sql', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sql: UI.sqlQuery }),
+        });
+        d = await r.json();
+      } else {
+        const gb = await ensureGraphBundle();
+        const matchedIdx = PRESETS.findIndex(p => p.sql.trim() === UI.sqlQuery.trim());
+        if (gb && gb.sqlPresets && matchedIdx >= 0) {
+          d = { ...gb.sqlPresets[matchedIdx], count: gb.sqlPresets[matchedIdx].rows.length };
+        } else if (gb && gb.sqlPresets) {
+          d = { ...gb.sqlPresets[0], count: gb.sqlPresets[0].rows.length };
+        } else {
+          d = { error: 'Connect Python backend for custom ad-hoc SQL, or click one of the 4 preset analytics queries above.' };
+        }
+      }
       if (d.error) {
         out.innerHTML = `<div class="badge badge-danger" style="padding: 8px 12px;">SQL Error: ${escapeHtml(d.error)}</div>`;
         return;
@@ -1961,7 +2066,7 @@
           </div>
           <div class="solution-box">
             <div class="solution-header"><strong>Official CFA Solution Explanation (Answer: ${q.answer})</strong></div>
-            <div class="solution-img-frame"><img src="/${escapeHtml(q.solutionImg)}" alt="Official Solution" loading="lazy" /></div>
+            <div class="solution-img-frame"><img src="./${escapeHtml(q.solutionImg)}" alt="Official Solution" loading="lazy" /></div>
           </div>
           <div class="q-nav-footer">
             <button type="button" class="btn" id="rev-prev-btn" ${UI.reviewIndex === 0 ? 'disabled' : ''}>← Prev</button>
@@ -2104,7 +2209,7 @@
           ${showSol ? `
             <div class="solution-box">
               <div class="solution-header"><span class="badge badge-success">Official CFA Solution · Correct Answer: ${q.answer}</span></div>
-              <div class="solution-img-frame"><img src="/${escapeHtml(q.solutionImg)}" alt="Official CFA Solution" loading="lazy" /></div>
+              <div class="solution-img-frame"><img src="./${escapeHtml(q.solutionImg)}" alt="Official CFA Solution" loading="lazy" /></div>
               <div style="margin-top: 12px;">
                 <textarea class="text-input" id="prac-note-inp" rows="2" style="width: 100%;" placeholder="Add personal study note or formula reminder…">${escapeHtml(State.notes[q.id] || '')}</textarea>
               </div>
