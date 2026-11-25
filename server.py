@@ -278,7 +278,7 @@ class CFAHandler(BaseHTTPRequestHandler):
             conn.close()
             return self.send_json({"nodes": nodes, "edges": edges})
 
-        # Term Neighborhood Lookup (Questions & Modules connected to a specific Term!)
+        # Term Neighborhood Lookup (Questions & Exact Slide/Textbook Pages connected to a specific Term!)
         if pathname == "/api/term-links":
             vid = (qs.get("id") or [""])[0]
             tid = f"term:{vid}" if not vid.startswith("term:") else vid
@@ -288,14 +288,28 @@ class CFAHandler(BaseHTTPRequestHandler):
                 FROM kg_edges e
                 JOIN questions q ON ('q:' || q.id) = e.target_id
                 WHERE e.source_id = ? AND e.relation = 'TESTED_IN'
-                LIMIT 8
+                LIMIT 6
+            """, (tid,)).fetchall()
+            s_rows = conn.execute("""
+                SELECT n.meta_json, COALESCE(d.title_en, n.label_en), d.subject_code
+                FROM kg_edges e
+                JOIN kg_nodes n ON n.id = e.target_id
+                LEFT JOIN documents d ON d.id = json_extract(n.meta_json, '$.docId')
+                WHERE e.source_id = ? AND e.relation = 'EXPLAINED_ON_PAGE'
+                LIMIT 6
             """, (tid,)).fetchall()
             conn.close()
+            slides = []
+            for mjson, dtitle, scode in s_rows:
+                m = json.loads(mjson or "{}")
+                if m.get("docId"):
+                    slides.append({"docId": m["docId"], "page": m.get("page", 1), "title": dtitle, "subjectCode": scode or "quant"})
             return self.send_json({
                 "questions": [
                     {"id": r[0], "source": r[1], "subjectCode": r[2], "num": r[3], "preview": r[4]}
                     for r in q_rows
-                ]
+                ],
+                "slides": slides,
             })
 
         if pathname == "/":

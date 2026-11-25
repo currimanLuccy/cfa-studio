@@ -230,19 +230,47 @@
       const d = await r.json();
       const qHost = document.getElementById('term-linked-qs');
       if (!qHost) return;
-      if (!d.questions || !d.questions.length) {
-        qHost.innerHTML = `<span style="color: var(--text-muted);">Tip: Search "${escapeHtml(v.termEn)}" in Graph &amp; SQL DB for full cross-material matches.</span>`;
+      const hasSlides = d.slides && d.slides.length > 0;
+      const hasQs = d.questions && d.questions.length > 0;
+      if (!hasSlides && !hasQs) {
+        qHost.innerHTML = `<span style="color: var(--text-muted);">Tip: Search "${escapeHtml(v.termEn)}" in Graph &amp; SQL DB for full cross-material matches across all 9,300 OCR pages.</span>`;
       } else {
-        qHost.innerHTML = `
-          <div style="font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Tested in ${d.questions.length} Linked Question(s):</div>
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            ${d.questions.slice(0, 4).map(q => `
-              <button type="button" class="mod-nav-item term-jump-q" data-qid="${q.id}">
-                <strong class="mono">${escapeHtml(q.source.toUpperCase())} #${q.num}</strong> — ${escapeHtml(q.preview)}…
-              </button>
-            `).join('')}
-          </div>
-        `;
+        let html = '';
+        if (hasSlides) {
+          html += `
+            <div style="font-weight: 700; margin-bottom: 6px; color: var(--text-primary);">Explained in Courseware &amp; Textbooks:</div>
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
+              ${d.slides.slice(0, 4).map(s => `
+                <button type="button" class="mod-nav-item term-jump-slide" data-doc="${escapeHtml(s.docId)}" data-pg="${s.page}" data-subj="${escapeHtml(s.subjectCode)}">
+                  📄 <strong>${escapeHtml(s.title)}</strong> — <span class="mono" style="color:var(--brand);">Page ${s.page}</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+        }
+        if (hasQs) {
+          html += `
+            <div style="font-weight: 700; margin-bottom: 6px; color: var(--text-primary);">Tested in Linked Practice Questions:</div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              ${d.questions.slice(0, 4).map(q => `
+                <button type="button" class="mod-nav-item term-jump-q" data-qid="${q.id}">
+                  📘 <strong class="mono">${escapeHtml(q.source.toUpperCase())} #${q.num}</strong> — ${escapeHtml(q.preview)}…
+                </button>
+              `).join('')}
+            </div>
+          `;
+        }
+        qHost.innerHTML = html;
+        qHost.querySelectorAll('.term-jump-slide').forEach(btn => {
+          btn.addEventListener('click', () => {
+            UI.hubSubj = btn.getAttribute('data-subj') || 'quant';
+            UI.hubDocId = btn.getAttribute('data-doc');
+            UI.hubPage = Number(btn.getAttribute('data-pg')) || 1;
+            UI.hubOcrText = '';
+            backdrop.classList.remove('open');
+            switchView('hub');
+          });
+        });
         qHost.querySelectorAll('.term-jump-q').forEach(btn => {
           btn.addEventListener('click', () => {
             const targetQ = DB.byId.get(btn.getAttribute('data-qid'));
