@@ -49,7 +49,9 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
 [data-theme="dark"] {
@@ -1190,30 +1192,39 @@ h1.page-title {
 }
 
 /* ==========================================================================
-   Responsive Adaptation: iPhone & Tablet (< 960px)
+   Responsive Adaptation: iPhone Duo Outer/Inner Displays & Compact Mobile
+   - >= 860px: Side Rail + Dual-Pane Stage (Covers iPhone Duo Unfolded 951px!)
+   - 640px–859px: Top/Bottom Bars + Dual-Pane Stage (Covers Duo Portrait 669px!)
+   - <= 639px: Compact Single-Column (Covers Duo Outer 382px & Split View 385px!)
    ========================================================================== */
 
-@media (max-width: 960px) {
+@media (max-width: 859px) {
   .side-rail {
     display: none;
   }
 
   .mobile-topbar {
     display: flex;
+    padding-left: calc(var(--safe-left) + 14px);
+    padding-right: calc(var(--safe-right) + 14px);
   }
 
   .mobile-tabbar {
     display: flex;
+    padding-left: calc(var(--safe-left) + 4px);
+    padding-right: calc(var(--safe-right) + 4px);
   }
 
   .stage-container {
-    padding: 18px 14px calc(var(--safe-bottom) + 86px);
+    padding: 18px calc(var(--safe-right) + 14px) calc(var(--safe-bottom) + 84px) calc(var(--safe-left) + 14px);
   }
 
   h1.page-title {
     font-size: 22px;
   }
+}
 
+@media (max-width: 639px) {
   .metrics-strip {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1260,11 +1271,11 @@ h1.page-title {
   }
 
   .question-stage {
-    padding: 18px 15px;
+    padding: 16px 14px;
   }
 
   .q-matrix-grid {
-    grid-template-columns: repeat(9, 1fr);
+    grid-template-columns: repeat(8, 1fr);
   }
 }
 
@@ -1482,7 +1493,7 @@ h1.page-title {
   background: color-mix(in srgb, var(--brand-soft) 45%, var(--bg-surface));
 }
 
-@media (max-width: 960px) {
+@media (max-width: 639px) {
   .hub-grid {
     grid-template-columns: 1fr;
   }
@@ -1490,7 +1501,7 @@ h1.page-title {
     max-height: 240px;
   }
   #kg-canvas {
-    height: 380px;
+    height: 360px;
   }
 }
 
@@ -1836,7 +1847,7 @@ h1.page-title {
   color: var(--text-primary);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 639px) {
   .ba2-lab-grid {
     grid-template-columns: 1fr;
   }
@@ -1857,3 +1868,328 @@ h1.page-title {
     font-size: 21px;
   }
 }
+
+/* ==========================================================================
+   V4 Module: Apple iPhone Duo (iOS 27 / Safari 27.1) Full Multi-Pose Adaptation
+   Covers all 5 WebKit official viewport sizes + Device Posture & Segments APIs:
+   1) Outer Closed Portrait: 382 × 580 svh (618 lvh)
+   2) Outer Closed Landscape: 594 × 368 svh (406 lvh) -> Vertical Side Dock!
+   3) Inner Open Portrait: 669 × 867 svh (902 lvh) -> Dual-Pane Split!
+   4) Inner Open Landscape (Book): 951 × 585 svh (620 lvh) -> Side Rail + Split!
+   5) Inner Split View (2 Apps): 385 × 571 svh -> Zero-Overflow Fluid!
+   ========================================================================== */
+
+/* 1. Universal 100svh/100dvh, Fluid Zero-Overflow & 4-Edge Safe Areas */
+.app-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+}
+
+.side-rail {
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  padding-top: calc(var(--safe-top) + 20px);
+  padding-bottom: calc(var(--safe-bottom) + 18px);
+  padding-left: calc(var(--safe-left) + 14px);
+}
+
+.modal-backdrop {
+  padding:
+    calc(var(--safe-top) + 10px)
+    calc(var(--safe-right) + 12px)
+    calc(var(--safe-bottom) + 10px)
+    calc(var(--safe-left) + 12px);
+}
+
+.calc-modal {
+  max-height: calc(100vh - 24px);
+  max-height: calc(100svh - 20px);
+  max-height: calc(100dvh - 20px);
+}
+
+/* Prevent horizontal overflow on 382px (Outer Closed) & 385px (Split View) */
+.mock-grid,
+.concept-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+}
+
+.text-input {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.subtabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+.subtab-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 2. Docked Split-Screen BA II+ & 2-Page Book Spread Components */
+.duo-pane-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.duo-pane-tab {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.duo-pane-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+.cbt-layout.duo-split-calc {
+  grid-template-columns: minmax(0, 1fr) 356px;
+  gap: 22px;
+}
+
+.cbt-layout.duo-split-calc .q-matrix-panel {
+  position: sticky;
+  top: 76px;
+  padding: 14px 12px;
+}
+
+/* Study Hub 2-Page Book Spread across the iPhone Duo Center Hinge */
+.slide-viewport.book-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 14px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 9px),
+      rgba(15, 23, 42, 0.09) 50%,
+      transparent calc(50% + 9px)
+    ),
+    var(--bg-subtle);
+}
+
+.slide-viewport.book-spread img {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .duo-spread-toggle {
+    display: none;
+  }
+  .tab-item {
+    font-size: 10px;
+    padding: 5px 1px;
+  }
+  .tab-icon {
+    font-size: 16px;
+  }
+}
+
+/* 3. Pose: Unfolded Inner Display — Landscape Book Mode (860px–1080px, e.g. 951×585) */
+@media (min-width: 860px) and (max-width: 1080px) {
+  .side-rail {
+    width: 204px;
+    padding: calc(var(--safe-top) + 16px) 11px calc(var(--safe-bottom) + 14px) calc(var(--safe-left) + 11px);
+  }
+  .brand-lockup {
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+  }
+  .brand-lockup img {
+    width: 34px;
+    height: 34px;
+  }
+  .rail-btn {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .term-mode-opt {
+    padding: 4px 5px;
+    font-size: 10.5px;
+  }
+  .stage-container {
+    padding: 20px calc(var(--safe-right) + 18px) 42px 18px;
+  }
+  .hub-grid {
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ba2-lab-grid {
+    grid-template-columns: 334px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .cbt-layout {
+    grid-template-columns: minmax(0, 1fr) 236px;
+    gap: 16px;
+  }
+  .cbt-layout.duo-split-calc {
+    grid-template-columns: minmax(0, 1fr) 332px;
+    gap: 18px;
+  }
+}
+
+/* 4. Pose: Unfolded Inner Display — Portrait Mode (640px–859px, e.g. 669×867) */
+@media (min-width: 640px) and (max-width: 859px) {
+  .hub-grid {
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ba2-lab-grid {
+    grid-template-columns: 314px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ba2-chassis {
+    padding: 12px 10px 14px;
+  }
+  .ba2-key {
+    height: 33px;
+    font-size: 12px;
+  }
+  .ba2-key-tall {
+    min-height: 83px;
+  }
+  .cbt-layout {
+    grid-template-columns: minmax(0, 1fr) 216px;
+    gap: 14px;
+  }
+  .cbt-layout.duo-split-calc {
+    grid-template-columns: minmax(0, 1fr) 312px;
+    gap: 14px;
+  }
+  .question-stage {
+    padding: 18px 16px;
+  }
+}
+
+/* 5. Pose: Outer Closed Portrait (382×580 svh) & Short-Height Modal Fit */
+@media (max-height: 640px) {
+  #calc-modal-backdrop .calc-modal {
+    padding: 11px 12px;
+  }
+  #calc-modal-backdrop .panel-head {
+    margin-bottom: 6px !important;
+  }
+  #calc-modal-backdrop .subtabs {
+    margin-bottom: 7px !important;
+  }
+  #calc-modal-backdrop .ba2-chassis {
+    padding: 10px 10px 12px;
+  }
+  #calc-modal-backdrop .ba2-lcd-frame {
+    min-height: 56px;
+    padding: 5px 9px 6px;
+  }
+  #calc-modal-backdrop .ba2-lcd-digits {
+    font-size: 20px;
+  }
+  #calc-modal-backdrop .ba2-status-strip {
+    margin: 4px 2px 5px;
+    font-size: 10px;
+  }
+  #calc-modal-backdrop .ba2-sec-lbl {
+    height: 11px;
+    line-height: 11px;
+    font-size: 8.8px;
+  }
+  #calc-modal-backdrop .ba2-key {
+    height: 29px;
+    font-size: 12px;
+  }
+  #calc-modal-backdrop .ba2-key-tall {
+    min-height: 73px;
+  }
+  #calc-modal-backdrop .ba2-mini-tape {
+    display: none;
+  }
+}
+
+/* 6. Pose: Outer Closed Landscape (594×368 svh) — Apple HIG Vertical Side Controls! */
+@media (max-width: 859px) and (max-height: 460px) and (min-width: 480px) {
+  .mobile-topbar {
+    position: static;
+    padding: calc(var(--safe-top) + 5px) calc(var(--safe-right) + 74px) 5px calc(var(--safe-left) + 12px);
+  }
+  .mobile-tabbar {
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: 0;
+    width: calc(62px + var(--safe-right));
+    flex-direction: column;
+    justify-content: space-evenly;
+    border-top: none;
+    border-left: 1px solid var(--border-subtle);
+    padding: calc(var(--safe-top) + 6px) calc(var(--safe-right) + 4px) calc(var(--safe-bottom) + 6px) 4px;
+  }
+  .stage-container {
+    padding: 12px calc(var(--safe-right) + 74px) calc(var(--safe-bottom) + 20px) calc(var(--safe-left) + 12px);
+  }
+  .cbt-bar {
+    position: static;
+    padding: 8px 12px;
+  }
+  #calc-modal-backdrop .calc-modal {
+    max-width: 540px;
+    padding: 8px 12px;
+  }
+  #calc-modal-backdrop .ba2-key {
+    height: 24px;
+    font-size: 11px;
+  }
+  #calc-modal-backdrop .ba2-key-tall {
+    min-height: 61px;
+  }
+}
+
+/* 7. Safari 27.1 Progressive Enhancement: Viewport Segments & Device Posture APIs */
+@media (horizontal-viewport-segments: 2) {
+  .cbt-layout.duo-split-calc,
+  .ba2-lab-grid {
+    grid-template-columns: env(viewport-segment-width 0 0, 1fr) env(viewport-segment-width 1 0, 1fr);
+    column-gap: max(22px, calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px) + 20px));
+  }
+  .slide-viewport.book-spread {
+    grid-template-columns: 1fr 1fr;
+    column-gap: max(22px, calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px) + 18px));
+  }
+}
+
+@media (vertical-viewport-segments: 2) {
+  /* Tabletop / Laptop Half-Fold Pose: Top half content, Bottom half controls */
+  .ba2-lab-grid {
+    grid-template-columns: 1fr;
+    row-gap: max(18px, calc(env(viewport-segment-top 0 1, 0px) - env(viewport-segment-bottom 0 0, 0px) + 16px));
+  }
+}
+
+/* 8. Touch & Apple Pencil (USB-C) Hover Safety on Large Touch Screens (951px Duo) */
+@media (hover: none), (pointer: coarse) {
+  .mock-card:hover {
+    transform: none;
+  }
+  .ba2-key:hover {
+    filter: none;
+  }
+}
+
