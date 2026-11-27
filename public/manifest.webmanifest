@@ -1,12 +1,12 @@
 {
   "name": "CFA Level I Studio · Aug 2027",
   "short_name": "CFA L1 Studio",
-  "description": "CFA Level I August 2027 English-First Study Hub, 9,300-Page OCR Knowledge Graph & 1,900-Question CBT Simulator",
+  "description": "CFA Level I August 2027 English-First Study Hub, 44-Key TI BA II Plus Simulator, 9,300-Page OCR Knowledge Graph & 1,900-Question CBT Simulator (iPhone & iPhone Duo Optimized)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#0d131d",
+  "orientation": "any",
+  "background_color": "#f9f6f0",
   "theme_color": "#13233b",
   "icons": [
     {

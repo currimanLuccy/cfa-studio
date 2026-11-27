@@ -69,6 +69,7 @@
     hubDocId: '',
     hubPage: 1,
     hubZoom: false,
+    hubBookSpread: false,
     hubInvertDark: false,
     hubOcrText: '',
     hubOcrLoading: false,
@@ -106,8 +107,9 @@
     kpSubj: 'all',
     kpSearch: '',
 
-    // Calculator state
+    // Calculator & iPhone Duo Split-Pane state
     calcMode: 'emulator',
+    duoSplitCalc: false,
     tvm: { N: 10, IY: 6, PV: -1000, PMT: 0, FV: 1790.85, bgn: false, lastResult: 'Enter 4 values and click CPT on the 5th register.' },
     cf: { I: 8, cf0: -1000, flows: [{ c: 300, f: 1 }, { c: 400, f: 1 }, { c: 500, f: 1 }, { c: 0, f: 1 }, { c: 0, f: 1 }], lastResult: 'Enter discount rate I% and cash flows, then click CPT NPV or CPT IRR.' },
 
@@ -547,6 +549,43 @@
       reader.readAsText(file);
     });
 
+    // iPhone Duo (iOS 27 / Safari 27.1) Dynamic Fold/Unfold & Posture Watcher
+    let lastDuoBucket = '';
+    const syncDuoViewportState = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const posture = navigator.devicePosture?.type || 'continuous';
+      const segs = window.viewport?.segments ? window.viewport.segments.length : 1;
+      let pose = 'desktop';
+      if (posture === 'folded' || segs > 1) pose = 'duo-folded';
+      else if (w <= 430) pose = 'duo-outer-portrait'; // e.g. 382×580 closed or 385×571 Split View
+      else if (h <= 460 && w <= 700) pose = 'duo-outer-landscape'; // e.g. 594×368 closed landscape
+      else if (w >= 620 && w < 860) pose = 'duo-inner-portrait'; // e.g. 669×867 unfolded portrait
+      else if (w >= 860 && w <= 1024) pose = 'duo-inner-landscape'; // e.g. 951×585 unfolded book
+
+      document.documentElement.setAttribute('data-duo-pose', pose);
+      document.documentElement.setAttribute('data-device-posture', posture);
+
+      // Re-render split-aware views cleanly if crossing the fold threshold (640px)
+      const bucket = w >= 640 ? 'wide' : 'compact';
+      if (lastDuoBucket && lastDuoBucket !== bucket) {
+        if (bucket === 'compact' && UI.hubBookSpread) {
+          UI.hubBookSpread = false;
+          if (UI.view === 'hub') render();
+        }
+        if (UI.duoSplitCalc && ['mocks', 'q1000', 'mistakes'].includes(UI.view)) {
+          render();
+        }
+      }
+      lastDuoBucket = bucket;
+    };
+    syncDuoViewportState();
+    window.addEventListener('resize', syncDuoViewportState);
+    window.visualViewport?.addEventListener('resize', syncDuoViewportState);
+    try {
+      navigator.devicePosture?.addEventListener('change', syncDuoViewportState);
+    } catch (_) {}
+
     window.addEventListener('keydown', e => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
       // Route physical keyboard to TI BA II Plus when popup modal is open in emulator mode or in BA II+ Lab
@@ -557,6 +596,13 @@
         }
         if (window.BAIIPlus?.handlePhysicalKeyEvent(e)) return;
       }
+      // When Docked Split BA II+ is open alongside Mock/Practice questions on unfolded Duo/Desktop,
+      // route numeric/math keys to calculator while keeping A/B/C/F/Arrows for the question!
+      if (UI.duoSplitCalc && window.innerWidth >= 640 && ['mocks', 'q1000', 'mistakes'].includes(UI.view)) {
+        if (/^[0-9.+\-*/^%=()]$/.test(e.key) || e.key === 'Backspace' || e.key === 'Enter') {
+          if (window.BAIIPlus?.handlePhysicalKeyEvent(e)) return;
+        }
+      }
       if (UI.view === 'mocks' && State.activeExam) {
         const k = e.key.toUpperCase();
         if (['A', 'B', 'C'].includes(k)) selectExamOption(k);
@@ -564,8 +610,9 @@
         else if (e.key === 'ArrowRight') stepExamQuestion(1);
         else if (e.key === 'ArrowLeft') stepExamQuestion(-1);
       } else if (UI.view === 'hub') {
-        if (e.key === 'ArrowRight') stepHubPage(1);
-        else if (e.key === 'ArrowLeft') stepHubPage(-1);
+        const step = UI.hubBookSpread ? 2 : 1;
+        if (e.key === 'ArrowRight') stepHubPage(step);
+        else if (e.key === 'ArrowLeft') stepHubPage(-step);
       }
     });
   }
@@ -985,14 +1032,18 @@
                       ${activeDoc.toc.map(t => `<option value="${t.page}" ${t.page === UI.hubPage ? 'selected' : ''}>p.${t.page} · ${escapeHtml(t.title)}</option>`).join('')}
                     </select>
                   ` : ''}
+                  <button type="button" class="btn btn-sm duo-spread-toggle ${UI.hubBookSpread ? 'btn-primary' : ''}" id="hub-spread-btn" title="iPhone Duo Unfolded 2-Page Book Spread">📖 ${UI.hubBookSpread ? '2-Page On' : '2-Page Book'}</button>
                   <button type="button" class="btn btn-sm ${UI.hubZoom ? 'btn-primary' : ''}" id="hub-zoom-btn">🔍 ${UI.hubZoom ? '100%' : '140%'}</button>
                   <button type="button" class="btn btn-sm ${UI.hubInvertDark ? 'btn-primary' : ''}" id="hub-inv-btn">◐ Dark Slide</button>
                   <button type="button" class="btn btn-primary btn-sm" id="hub-ocr-btn">✨ ${UI.hubOcrLoading ? 'Extracting…' : 'OCR & Annotate Slide'}</button>
                 </div>
               </div>
 
-              <div class="slide-viewport ${UI.hubZoom ? 'zoomed' : ''} ${UI.hubInvertDark ? 'invert-dark' : ''}" id="hub-slide-box">
+              <div class="slide-viewport ${UI.hubZoom ? 'zoomed' : ''} ${UI.hubInvertDark ? 'invert-dark' : ''} ${UI.hubBookSpread ? 'book-spread' : ''}" id="hub-slide-box">
                 <img id="hub-slide-img" src="./api/pdf/page?doc=${encodeURIComponent(activeDoc.id)}&page=${UI.hubPage}&dpi=${UI.hubZoom ? 170 : 135}" alt="Slide Page ${UI.hubPage}" />
+                ${UI.hubBookSpread && UI.hubPage < activeDoc.pageCount ? `
+                  <img id="hub-slide-img-right" src="./api/pdf/page?doc=${encodeURIComponent(activeDoc.id)}&page=${UI.hubPage + 1}&dpi=${UI.hubZoom ? 170 : 135}" alt="Slide Page ${UI.hubPage + 1}" />
+                ` : ''}
               </div>
 
               ${UI.hubOcrText ? `
@@ -1113,8 +1164,9 @@
       render();
     });
 
-    document.getElementById('hub-prev-pg')?.addEventListener('click', () => stepHubPage(-1));
-    document.getElementById('hub-next-pg')?.addEventListener('click', () => stepHubPage(1));
+    const pgStep = UI.hubBookSpread ? 2 : 1;
+    document.getElementById('hub-prev-pg')?.addEventListener('click', () => stepHubPage(-pgStep));
+    document.getElementById('hub-next-pg')?.addEventListener('click', () => stepHubPage(pgStep));
     document.getElementById('hub-pg-inp')?.addEventListener('change', e => {
       const p = parseInt(e.target.value || '1', 10);
       if (activeDoc) {
@@ -1145,6 +1197,11 @@
       }
     });
 
+    document.getElementById('hub-spread-btn')?.addEventListener('click', () => {
+      UI.hubBookSpread = !UI.hubBookSpread;
+      if (UI.hubBookSpread) UI.hubZoom = false;
+      render();
+    });
     document.getElementById('hub-zoom-btn')?.addEventListener('click', () => { UI.hubZoom = !UI.hubZoom; render(); });
     document.getElementById('hub-inv-btn')?.addEventListener('click', () => { UI.hubInvertDark = !UI.hubInvertDark; render(); });
     document.getElementById('hub-ocr-btn')?.addEventListener('click', async () => {
@@ -1266,14 +1323,28 @@
 
   function mountInteractiveCanvasGraph(canvas, data) {
     if (!canvas || !data.nodes) return;
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    const W = rect.width || 720;
-    const H = rect.height || 490;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
+    if (canvas._ro) canvas._ro.disconnect();
+    let dpr = window.devicePixelRatio || 1;
+    let W = 720;
+    let H = 490;
     const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
+
+    const syncCanvasSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      dpr = window.devicePixelRatio || 1;
+      const nw = Math.max(260, Math.round(rect.width || 720));
+      const nh = Math.max(260, Math.round(rect.height || 490));
+      if (nw !== W || nh !== H || canvas.width !== nw * dpr) {
+        W = nw;
+        H = nh;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return true;
+      }
+      return false;
+    };
+    syncCanvasSize();
 
     const COLORS = {
       Exam: '#0f172a',
@@ -1303,6 +1374,20 @@
 
     let dragNode = null;
     let simSteps = 180;
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        if (!document.body.contains(canvas)) {
+          ro.disconnect();
+          return;
+        }
+        if (syncCanvasSize()) {
+          simSteps = Math.max(simSteps, 55);
+        }
+      });
+      ro.observe(canvas);
+      canvas._ro = ro;
+    }
 
     function tick() {
       if (simSteps > 0 || dragNode) {
@@ -1935,12 +2020,12 @@
           <span class="cbt-timer" id="cbt-live-timer">${UI.examHideTimer ? '••:••' : formatSeconds(ex.remainingSec)}</span>
           <button type="button" class="btn btn-sm" id="cbt-pause-btn">${ex.paused ? '▶ Resume' : '⏸ Pause'}</button>
           <button type="button" class="btn btn-sm" id="cbt-hide-timer-btn">${UI.examHideTimer ? 'Show' : 'Hide'}</button>
-          <button type="button" class="btn btn-sm" id="cbt-calc-btn">🧮 BA II+</button>
+          <button type="button" class="btn btn-sm ${UI.duoSplitCalc && window.innerWidth >= 640 ? 'btn-primary' : ''}" id="cbt-calc-btn">🧮 ${window.innerWidth >= 640 ? (UI.duoSplitCalc ? 'Split BA II+ On' : 'Split BA II+') : 'BA II+'}</button>
           <button type="button" class="btn btn-primary btn-sm" id="cbt-submit-btn">Submit Section</button>
         </div>
       </div>
 
-      <div class="cbt-layout">
+      <div class="cbt-layout ${UI.duoSplitCalc && window.innerWidth >= 640 ? 'duo-split-calc' : ''}">
         <div class="question-stage">
           <div class="q-meta-bar">
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -1975,27 +2060,43 @@
         </div>
 
         <aside class="q-matrix-panel">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <strong style="font-size: 13.5px;">Section Navigator</strong>
-            <button type="button" class="btn btn-sm" id="cbt-save-exit-btn" style="font-size: 11px; padding: 4px 8px;">Save &amp; Exit</button>
+          <div class="duo-pane-tabs">
+            <button type="button" class="duo-pane-tab ${!UI.duoSplitCalc ? 'active' : ''}" id="cbt-pane-nav">🧭 Navigator</button>
+            <button type="button" class="duo-pane-tab ${UI.duoSplitCalc ? 'active' : ''}" id="cbt-pane-calc">🧮 BA II+</button>
+            <button type="button" class="btn btn-sm" id="cbt-save-exit-btn" style="font-size: 11px; padding: 3px 7px; margin-left: auto;">Save &amp; Exit</button>
           </div>
-          <div style="display: flex; gap: 4px; margin-top: 10px;">
-            <button type="button" class="btn btn-sm mat-flt ${UI.examMatrixFilter === 'all' ? 'btn-primary' : ''}" data-mf="all" style="flex:1; padding:4px;">All</button>
-            <button type="button" class="btn btn-sm mat-flt ${UI.examMatrixFilter === 'unanswered' ? 'btn-primary' : ''}" data-mf="unanswered" style="flex:1; padding:4px;">Open</button>
-            <button type="button" class="btn btn-sm mat-flt ${UI.examMatrixFilter === 'flagged' ? 'btn-primary' : ''}" data-mf="flagged" style="flex:1; padding:4px;">🚩</button>
-          </div>
-          <div class="q-matrix-grid">
-            ${matrixIndices.map(({ id, idx }) => `
-              <button type="button" class="q-cell-btn ${idx === ex.currentIndex ? 'current' : ''} ${ex.answers[id] ? 'answered' : ''} ${ex.flagged[id] ? 'flagged' : ''}" data-jump="${idx}">${idx + 1}</button>
-            `).join('')}
-          </div>
+          ${UI.duoSplitCalc && window.innerWidth >= 640 ? `
+            <div id="cbt-docked-calc-host" style="margin-top: 10px;"></div>
+          ` : `
+            <div style="display: flex; gap: 4px; margin-top: 10px;">
+              <button type="button" class="btn btn-sm mat-flt ${UI.examMatrixFilter === 'all' ? 'btn-primary' : ''}" data-mf="all" style="flex:1; padding:4px;">All</button>
+              <button type="button" class="btn btn-sm mat-flt ${UI.examMatrixFilter === 'unanswered' ? 'btn-primary' : ''}" data-mf="unanswered" style="flex:1; padding:4px;">Open</button>
+              <button type="button" class="btn btn-sm mat-flt ${UI.examMatrixFilter === 'flagged' ? 'btn-primary' : ''}" data-mf="flagged" style="flex:1; padding:4px;">🚩</button>
+            </div>
+            <div class="q-matrix-grid">
+              ${matrixIndices.map(({ id, idx }) => `
+                <button type="button" class="q-cell-btn ${idx === ex.currentIndex ? 'current' : ''} ${ex.answers[id] ? 'answered' : ''} ${ex.flagged[id] ? 'flagged' : ''}" data-jump="${idx}">${idx + 1}</button>
+              `).join('')}
+            </div>
+          `}
         </aside>
       </div>
     `;
 
+    if (UI.duoSplitCalc && window.innerWidth >= 640 && window.BAIIPlus) {
+      window.BAIIPlus.mountCompactCalculator(document.getElementById('cbt-docked-calc-host'));
+    }
+    document.getElementById('cbt-pane-nav')?.addEventListener('click', () => { UI.duoSplitCalc = false; render(); });
+    document.getElementById('cbt-pane-calc')?.addEventListener('click', () => {
+      if (window.innerWidth >= 640) { UI.duoSplitCalc = true; render(); }
+      else { document.getElementById('calc-modal-backdrop').classList.add('open'); renderCalculatorModal(); }
+    });
     document.getElementById('cbt-pause-btn')?.addEventListener('click', () => { ex.paused = !ex.paused; saveState(); render(); });
     document.getElementById('cbt-hide-timer-btn')?.addEventListener('click', () => { UI.examHideTimer = !UI.examHideTimer; render(); });
-    document.getElementById('cbt-calc-btn')?.addEventListener('click', () => { document.getElementById('calc-modal-backdrop').classList.add('open'); renderCalculatorModal(); });
+    document.getElementById('cbt-calc-btn')?.addEventListener('click', () => {
+      if (window.innerWidth >= 640) { UI.duoSplitCalc = !UI.duoSplitCalc; render(); }
+      else { document.getElementById('calc-modal-backdrop').classList.add('open'); renderCalculatorModal(); }
+    });
     document.getElementById('cbt-submit-btn')?.addEventListener('click', () => {
       const unans = ex.qIds.length - Object.keys(ex.answers).length;
       if (confirm(unans > 0 ? `${unans} question(s) unanswered. Grade section now?` : 'Submit and grade this CBT session?')) submitActiveExam();
@@ -2181,16 +2282,16 @@
     const isSaved = Boolean(State.bookmarks[q.id]);
 
     return `
-      <div class="cbt-layout">
+      <div class="cbt-layout ${UI.duoSplitCalc && window.innerWidth >= 640 ? 'duo-split-calc' : ''}">
         <div class="question-stage">
           <div class="q-meta-bar">
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
               <span class="mono" style="font-weight: 700;">#${q.num} (${UI.qIndex + 1} of ${list.length})</span>
               <span class="badge badge-brand">${escapeHtml(q.subjectEn)}</span>
             </div>
-            <div style="display: flex; gap: 6px;">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
               <button type="button" class="btn btn-sm" id="prac-hub-btn">📚 Study Hub</button>
-              <button type="button" class="btn btn-sm" id="prac-calc-btn">🧮 BA II+</button>
+              <button type="button" class="btn btn-sm ${UI.duoSplitCalc && window.innerWidth >= 640 ? 'btn-primary' : ''}" id="prac-calc-btn">🧮 ${window.innerWidth >= 640 ? (UI.duoSplitCalc ? 'Split BA II+ On' : 'Split BA II+') : 'BA II+'}</button>
               <button type="button" class="btn btn-sm" id="prac-save-btn">${isSaved ? '★ Saved' : '☆ Save'}</button>
             </div>
           </div>
@@ -2231,13 +2332,20 @@
         </div>
 
         <aside class="q-matrix-panel">
-          <div style="display: flex; justify-content: space-between;"><strong style="font-size: 13.5px;">Navigator</strong><span class="mono" style="font-size:12px;">${list.length} Qs</span></div>
-          <div class="q-matrix-grid">
-            ${list.slice(0, 160).map((item, idx) => {
-              const h = State.qHistory[item.id];
-              return `<button type="button" class="q-cell-btn ${idx === UI.qIndex ? 'current' : ''} ${h ? (h.correct ? 'res-ok' : 'res-err') : ''}" data-pjump="${idx}">${item.num}</button>`;
-            }).join('')}
+          <div class="duo-pane-tabs">
+            <button type="button" class="duo-pane-tab ${!UI.duoSplitCalc ? 'active' : ''}" id="prac-pane-nav">🧭 Navigator (${list.length})</button>
+            <button type="button" class="duo-pane-tab ${UI.duoSplitCalc ? 'active' : ''}" id="prac-pane-calc">🧮 BA II+</button>
           </div>
+          ${UI.duoSplitCalc && window.innerWidth >= 640 ? `
+            <div id="prac-docked-calc-host" style="margin-top: 10px;"></div>
+          ` : `
+            <div class="q-matrix-grid">
+              ${list.slice(0, 160).map((item, idx) => {
+                const h = State.qHistory[item.id];
+                return `<button type="button" class="q-cell-btn ${idx === UI.qIndex ? 'current' : ''} ${h ? (h.correct ? 'res-ok' : 'res-err') : ''}" data-pjump="${idx}">${item.num}</button>`;
+              }).join('')}
+            </div>
+          `}
         </aside>
       </div>
     `;
@@ -2245,8 +2353,19 @@
 
   function bindSinglePracticeEvents(root, q, list) {
     if (!q) return;
+    if (UI.duoSplitCalc && window.innerWidth >= 640 && window.BAIIPlus) {
+      window.BAIIPlus.mountCompactCalculator(document.getElementById('prac-docked-calc-host'));
+    }
+    document.getElementById('prac-pane-nav')?.addEventListener('click', () => { UI.duoSplitCalc = false; render(); });
+    document.getElementById('prac-pane-calc')?.addEventListener('click', () => {
+      if (window.innerWidth >= 640) { UI.duoSplitCalc = true; render(); }
+      else { document.getElementById('calc-modal-backdrop').classList.add('open'); renderCalculatorModal(); }
+    });
     document.getElementById('prac-hub-btn')?.addEventListener('click', () => { initStudyHubDefaults(q.subjectCode); switchView('hub'); });
-    document.getElementById('prac-calc-btn')?.addEventListener('click', () => { document.getElementById('calc-modal-backdrop').classList.add('open'); renderCalculatorModal(); });
+    document.getElementById('prac-calc-btn')?.addEventListener('click', () => {
+      if (window.innerWidth >= 640) { UI.duoSplitCalc = !UI.duoSplitCalc; render(); }
+      else { document.getElementById('calc-modal-backdrop').classList.add('open'); renderCalculatorModal(); }
+    });
     document.getElementById('prac-save-btn')?.addEventListener('click', () => { State.bookmarks[q.id] = !State.bookmarks[q.id]; saveState(); render(); });
     root.querySelectorAll('[data-popt]').forEach(btn => {
       btn.addEventListener('click', () => {
