@@ -107,7 +107,7 @@
     kpSearch: '',
 
     // Calculator state
-    calcMode: 'tvm',
+    calcMode: 'emulator',
     tvm: { N: 10, IY: 6, PV: -1000, PMT: 0, FV: 1790.85, bgn: false, lastResult: 'Enter 4 values and click CPT on the 5th register.' },
     cf: { I: 8, cf0: -1000, flows: [{ c: 300, f: 1 }, { c: 400, f: 1 }, { c: 500, f: 1 }, { c: 0, f: 1 }, { c: 0, f: 1 }], lastResult: 'Enter discount rate I% and cash flows, then click CPT NPV or CPT IRR.' },
 
@@ -488,6 +488,10 @@
     document.getElementById('desktop-calc-btn')?.addEventListener('click', openCalc);
     document.getElementById('mobile-calc-btn')?.addEventListener('click', openCalc);
     document.getElementById('calc-close-btn')?.addEventListener('click', () => calcBackdrop.classList.remove('open'));
+    document.getElementById('calc-open-lab-btn')?.addEventListener('click', () => {
+      calcBackdrop.classList.remove('open');
+      switchView('calculator');
+    });
     calcBackdrop?.addEventListener('click', e => { if (e.target === calcBackdrop) calcBackdrop.classList.remove('open'); });
     document.querySelectorAll('[data-calcmode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -545,6 +549,14 @@
 
     window.addEventListener('keydown', e => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      // Route physical keyboard to TI BA II Plus when popup modal is open in emulator mode or in BA II+ Lab
+      if ((calcBackdrop?.classList.contains('open') && UI.calcMode === 'emulator') || UI.view === 'calculator') {
+        if (e.key === 'Escape' && calcBackdrop?.classList.contains('open') && !window.BAIIPlus?.engine?.isTyping && !window.BAIIPlus?.engine?.currentValue) {
+          calcBackdrop.classList.remove('open');
+          return;
+        }
+        if (window.BAIIPlus?.handlePhysicalKeyEvent(e)) return;
+      }
       if (UI.view === 'mocks' && State.activeExam) {
         const k = e.key.toUpperCase();
         if (['A', 'B', 'C'].includes(k)) selectExamOption(k);
@@ -567,6 +579,7 @@
     else if (UI.view === 'q1000') renderQ1000View(root);
     else if (UI.view === 'mistakes') renderMistakesView(root);
     else if (UI.view === 'graph') renderGraphDbView(root);
+    else if (UI.view === 'calculator') renderCalculatorLabView(root);
     else if (UI.view === 'toolkit') renderToolkitView(root);
   }
 
@@ -2413,14 +2426,31 @@
         if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
       });
     } else {
-      sub.innerHTML = `<div class="surface-panel" style="max-width: 520px;"><div id="inline-calc-host"></div></div>`;
-      renderCalculatorInto(document.getElementById('inline-calc-host'));
+      sub.innerHTML = `
+        <div class="surface-panel" style="max-width: 440px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:14px;">TI BA II Plus Professional</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="tk-open-full-lab">⤢ Open Full Drill Lab</button>
+          </div>
+          <div id="inline-calc-host"></div>
+        </div>
+      `;
+      if (window.BAIIPlus) window.BAIIPlus.mountCompactCalculator(document.getElementById('inline-calc-host'));
+      document.getElementById('tk-open-full-lab')?.addEventListener('click', () => switchView('calculator'));
     }
   }
 
   // ==========================================================================
-  // TI BA II Plus Calculator
+  // TI BA II Plus Calculator (44-Key Hardware Emulator + Guided Drill Lab)
   // ==========================================================================
+
+  function renderCalculatorLabView(root) {
+    if (window.BAIIPlus) {
+      window.BAIIPlus.mountFullCalculatorLab(root, annotateText);
+    } else {
+      root.innerHTML = `<div class="surface-panel"><h2 class="panel-title">Loading TI BA II Plus Module…</h2></div>`;
+    }
+  }
 
   function renderCalculatorModal() {
     renderCalculatorInto(document.getElementById('calc-body-root'));
@@ -2459,6 +2489,10 @@
 
   function renderCalculatorInto(host) {
     if (!host) return;
+    if (UI.calcMode === 'emulator' && window.BAIIPlus) {
+      window.BAIIPlus.mountCompactCalculator(host);
+      return;
+    }
     if (UI.calcMode === 'tvm') {
       const t = UI.tvm;
       host.innerHTML = `

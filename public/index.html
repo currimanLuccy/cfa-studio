@@ -83,6 +83,10 @@
           <span class="rail-btn-left"><span>🕸</span> <span>Graph &amp; SQL DB</span></span>
           <span class="rail-badge">FTS5</span>
         </button>
+        <button type="button" class="rail-btn" data-view="calculator" id="nav-calculator">
+          <span class="rail-btn-left"><span>🧮</span> <span>BA II+ Lab</span></span>
+          <span class="rail-badge">44-Key</span>
+        </button>
         <button type="button" class="rail-btn" data-view="toolkit" id="nav-toolkit">
           <span class="rail-btn-left"><span>🧭</span> <span>Flashcards &amp; Tools</span></span>
           <span class="rail-badge">2303</span>
@@ -91,7 +95,7 @@
 
       <div class="rail-footer">
         <div class="rail-action-row">
-          <button type="button" class="rail-util-btn" id="desktop-calc-btn">🧮 TI BA II+</button>
+          <button type="button" class="rail-util-btn" id="desktop-calc-btn">🧮 Popup BA II+</button>
           <button type="button" class="rail-util-btn" id="desktop-theme-btn">◐ Theme</button>
         </div>
         <button type="button" class="rail-util-btn" id="desktop-ios-btn">📱 iPhone / Colab / Sync</button>
@@ -104,7 +108,7 @@
         <div class="surface-panel" id="initial-loader">
           <div class="eyebrow">Initializing CFA Level I Knowledge Studio</div>
           <h1 class="page-title">Loading Curriculum, 45 Courseware Decks, Graph DB &amp; 1,900 Questions…</h1>
-          <p class="page-desc">Connecting to SQLite FTS5, 2,303 bilingual technical terms, and your August 2027 study plan.</p>
+          <p class="page-desc">Connecting to SQLite FTS5, 2,303 bilingual technical terms, TI BA II Plus emulator, and your August 2027 study plan.</p>
         </div>
       </div>
     </main>
@@ -128,9 +132,13 @@
       <span class="tab-icon">📘</span>
       <span>Q-Bank</span>
     </button>
+    <button type="button" class="tab-item" data-view="calculator" id="mnav-calculator">
+      <span class="tab-icon">🧮</span>
+      <span>BA II+</span>
+    </button>
     <button type="button" class="tab-item" data-view="graph" id="mnav-graph">
       <span class="tab-icon">🕸</span>
-      <span>Graph DB</span>
+      <span>Graph</span>
     </button>
     <button type="button" class="tab-item" data-view="mistakes" id="mnav-mistakes">
       <span class="tab-icon">🎯</span>
@@ -154,18 +162,22 @@
 
   <!-- Floating TI BA II Plus Financial Calculator Modal -->
   <div class="modal-backdrop" id="calc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calc-modal-title">
-    <div class="calc-modal">
+    <div class="calc-modal" style="max-width: 430px; padding: 16px;">
       <div class="panel-head" style="margin-bottom: 10px;">
         <div>
-          <div class="eyebrow">CFA Designated Calculator Worksheet</div>
-          <h2 class="panel-title" id="calc-modal-title">TI BA II Plus · TVM &amp; Cash Flow</h2>
+          <div class="eyebrow">CFA Designated Calculator</div>
+          <h2 class="panel-title" id="calc-modal-title">TI BA II Plus Professional</h2>
         </div>
-        <button type="button" class="btn btn-sm" id="calc-close-btn">✕ Close</button>
+        <div style="display: flex; gap: 6px;">
+          <button type="button" class="btn btn-sm" id="calc-open-lab-btn" title="Open Full Guided Drill Lab">⤢ Drill Lab</button>
+          <button type="button" class="btn btn-sm" id="calc-close-btn">✕</button>
+        </div>
       </div>
 
       <div class="subtabs" id="calc-mode-tabs" style="margin-bottom: 12px;">
-        <button type="button" class="subtab-btn active" data-calcmode="tvm">TVM (N · I/Y · PV · PMT · FV)</button>
-        <button type="button" class="subtab-btn" data-calcmode="cf">CF / NPV / IRR</button>
+        <button type="button" class="subtab-btn active" data-calcmode="emulator">🧮 44-Key BA II+</button>
+        <button type="button" class="subtab-btn" data-calcmode="tvm">Quick TVM</button>
+        <button type="button" class="subtab-btn" data-calcmode="cf">Quick CF</button>
       </div>
 
       <div id="calc-body-root"></div>
@@ -209,6 +221,7 @@
     </div>
   </div>
 
+  <script src="./ba2plus.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
