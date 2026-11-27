@@ -17,6 +17,7 @@
     top100: [],
     byId: new Map(),
     docById: new Map(),
+    modById: new Map(),
     termByPhrase: new Map(),
     termById: new Map(),
     termRegex: null,
@@ -47,6 +48,7 @@
     theme: localStorage.getItem('cfa_theme') || 'light',
     termMode: localStorage.getItem('cfa_term_mode') || 'inline', // 'inline' | 'tap' | 'off'
     completedDays: {},
+    dayMastery: {},
     qHistory: {},
     bookmarks: {},
     notes: {},
@@ -62,6 +64,7 @@
     schedFilter: 'all', // all | weekday | weekend | holiday | p1 | p2 | p3
     schedSearch: '',
     expandedSubj: null,
+    justCheckedDate: null,
 
     // Study Hub state
     hubSubj: 'quant',
@@ -74,8 +77,10 @@
     hubOcrText: '',
     hubOcrLoading: false,
 
-    // Q1000 state
+    // Q1000 & Section Bank state
     qSubj: 'quant',
+    qModId: 'all',
+    showSecStrip: true,
     qFilter: 'all',
     qSearch: '',
     qIndex: 0,
@@ -379,6 +384,13 @@
     DB.docById.clear();
     for (const d of DB.documents) DB.docById.set(d.id, d);
 
+    DB.modById.clear();
+    if (DB.schedule?.curriculum) {
+      for (const s of DB.schedule.curriculum) {
+        for (const m of s.modules) DB.modById.set(m.id, m);
+      }
+    }
+
     DB.byId.clear();
     for (const q of DB.q1000) DB.byId.set(q.id, q);
     for (const m of DB.mocks) {
@@ -407,6 +419,125 @@
       UI.hubPage = m.startPage || 1;
       UI.hubOcrText = '';
     }
+  }
+
+  // Expand tiny calculator-intro modules (M0.2) to include sibling TVM/CF foundation modules
+  function expandEffectiveModIds(modIds) {
+    const set = new Set(modIds || []);
+    if (set.has('mod_quant_2') && set.size === 1) {
+      set.add('mod_quant_1');
+      set.add('mod_quant_3');
+    }
+    return Array.from(set);
+  }
+
+  function getSectionQuestions(modIds, allowMockSupplement = false) {
+    const eff = new Set(expandEffectiveModIds(modIds));
+    const q1000Pool = DB.q1000.filter(q => eff.has(q.moduleId));
+    if (!allowMockSupplement && q1000Pool.length >= 4) return q1000Pool;
+    const extra = [];
+    for (const mk of DB.mocks) {
+      for (const q of mk.questions) {
+        if (eff.has(q.moduleId)) extra.push(q);
+      }
+    }
+    return [...q1000Pool, ...extra];
+  }
+
+  function getModuleMastery(modId) {
+    const pool = getSectionQuestions([modId], false);
+    const total = pool.length;
+    let done = 0;
+    let correct = 0;
+    for (const q of pool) {
+      const h = State.qHistory[q.id];
+      if (h) {
+        done++;
+        if (h.correct) correct++;
+      }
+    }
+    const pct = done > 0 ? Math.round((correct / done) * 100) : null;
+    let tier = 'untested';
+    let badgeCls = '';
+    let statusText = 'Untested';
+    if (done > 0) {
+      if (pct >= 75 && done >= Math.min(3, total)) {
+        tier = 'mastered';
+        badgeCls = 'badge-success';
+        statusText = `✓ ${pct}% Mastered`;
+      } else if (pct >= 55) {
+        tier = 'progress';
+        badgeCls = 'badge-gold';
+        statusText = `${pct}% Reviewing`;
+      } else {
+        tier = 'weak';
+        badgeCls = 'badge-danger';
+        statusText = `⚠ ${pct}% Weak`;
+      }
+    }
+    return { total, done, correct, pct, tier, badgeCls, statusText, pool };
+  }
+
+  function getDayMastery(dayObj) {
+    if (!dayObj || dayObj.isHoliday) return null;
+    const direct = State.dayMastery?.[dayObj.date] || null;
+    const mids = dayObj.moduleIds && dayObj.moduleIds.length ? dayObj.moduleIds : (dayObj.moduleId ? [dayObj.moduleId] : []);
+    const pool = mids.length ? getSectionQuestions(mids, true) : [];
+    let done = 0, correct = 0;
+    for (const q of pool) {
+      const h = State.qHistory[q.id];
+      if (h) { done++; if (h.correct) correct++; }
+    }
+    if (direct) {
+      const cls = direct.pct >= 75 ? 'badge-success' : (direct.pct >= 55 ? 'badge-gold' : 'badge-danger');
+      const tag = direct.pct >= 75 ? 'Mastered' : (direct.pct >= 55 ? 'Solidifying' : 'Needs Review');
+      return { tested: true, pct: direct.pct, score: direct.score, total: direct.total, poolSize: pool.length, badgeCls: cls, label: `🎯 ${direct.pct}% (${direct.score}/${direct.total}) · ${tag}` };
+    }
+    if (done > 0) {
+      const pct = Math.round((correct / done) * 100);
+      const cls = pct >= 75 ? 'badge-success' : (pct >= 55 ? 'badge-gold' : 'badge-danger');
+      return { tested: true, pct, score: correct, total: done, poolSize: pool.length, badgeCls: cls, label: `📊 ${pct}% (${done}/${pool.length} Qs)` };
+    }
+    return { tested: false, pct: null, poolSize: pool.length, badgeCls: '', label: `${pool.length} Section Qs` };
+  }
+
+  function jumpToSectionQBank(scode, modId) {
+    if (scode && scode !== 'all' && scode !== 'mock') UI.qSubj = scode;
+    UI.qModId = modId || 'all';
+    UI.qFilter = 'all';
+    UI.qSearch = '';
+    UI.qIndex = 0;
+    switchView('q1000');
+  }
+
+  function launchMasteryQuiz({ title, moduleIds, subjectCode, linkedDate = null, targetCount = 12 }) {
+    let pool = [];
+    if (moduleIds && moduleIds.length) {
+      pool = getSectionQuestions(moduleIds, true);
+    }
+    if (pool.length < 5 && subjectCode && subjectCode !== 'all' && subjectCode !== 'mock') {
+      const extra = DB.q1000.filter(q => q.subjectCode === subjectCode && !pool.some(p => p.id === q.id));
+      pool = [...pool, ...extra];
+    }
+    if (!pool.length) pool = DB.q1000.slice(0, 20);
+
+    // Smart Selection: 1) Unattempted in these sections -> 2) Missed in these sections -> 3) Mastered review
+    const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+    const unseen = shuffle(pool.filter(q => !State.qHistory[q.id]));
+    const missed = shuffle(pool.filter(q => State.qHistory[q.id] && !State.qHistory[q.id].correct));
+    const seenOk = shuffle(pool.filter(q => State.qHistory[q.id] && State.qHistory[q.id].correct));
+    const picked = [...unseen, ...missed, ...seenOk].slice(0, Math.min(targetCount, pool.length));
+
+    startMockSession({
+      id: `mastery_${linkedDate || (moduleIds && moduleIds[0]) || Date.now()}`,
+      title: title || 'Section Mastery Check',
+      durationMinutes: Math.max(8, Math.ceil(picked.length * 1.5)),
+      questions: picked,
+      linkedDate,
+      linkedMods: moduleIds || [],
+      isMasteryCheck: true,
+    });
+    switchView('mocks');
   }
 
   function getTodayIso() {
@@ -705,39 +836,56 @@
       </section>
 
       <!-- Today's Mission Card -->
-      <section class="today-spotlight">
-        <div class="today-main">
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-            <span class="badge ${todayObj.isHoliday ? 'badge-holiday' : 'badge-brand'}">${escapeHtml(todayObj.date)} (${escapeHtml(todayObj.weekday)})</span>
-            <span class="badge badge-gold">${todayObj.isHoliday ? '0h Holiday Off' : `${todayObj.studyHours}h ${todayObj.isWeekend ? 'Weekend Light Review' : 'Weekday Core Study'}`}</span>
-            <span class="badge">${escapeHtml(todayObj.pagesInfo)}</span>
-          </div>
-          <div class="today-title">${annotateText(todayObj.title)}</div>
-          <p class="today-tasks">${annotateText(todayObj.tasks)}</p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          ${!todayObj.isHoliday ? `
-            <button type="button" class="btn ${isTodayChecked ? '' : 'btn-primary'}" id="btn-toggle-today">
-              ${isTodayChecked ? `✓ Logged (${todayObj.studyHours}h)` : `Complete Today (${todayObj.studyHours}h)`}
-            </button>
-            <button type="button" class="btn" id="btn-today-hub" data-subj="${todayObj.subjectCode}" data-mod="${todayObj.moduleId || ''}">
-              📚 Open in Study Hub
-            </button>
-            <button type="button" class="btn" id="btn-today-drill" data-subj="${todayObj.subjectCode}">
-              📘 Drill Questions →
-            </button>
-          ` : ''}
-        </div>
-      </section>
+      ${(() => {
+        const tm = getDayMastery(todayObj);
+        const todayMids = todayObj.moduleIds && todayObj.moduleIds.length ? todayObj.moduleIds : (todayObj.moduleId ? [todayObj.moduleId] : []);
+        const targetQuizCnt = todayObj.isWeekend ? 20 : 12;
+        return `
+          <section class="today-spotlight">
+            <div class="today-main">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <span class="badge ${todayObj.isHoliday ? 'badge-holiday' : 'badge-brand'}">${escapeHtml(todayObj.date)} (${escapeHtml(todayObj.weekday)})</span>
+                <span class="badge badge-gold">${todayObj.isHoliday ? '0h Holiday Off' : `${todayObj.studyHours}h ${todayObj.isWeekend ? 'Weekend Light Review' : 'Weekday Core Study'}`}</span>
+                <span class="badge">${escapeHtml(todayObj.pagesInfo)}</span>
+                ${tm ? `<span class="badge ${tm.badgeCls}">${escapeHtml(tm.label)}</span>` : ''}
+              </div>
+              <div class="today-title">${annotateText(todayObj.title)}</div>
+              <p class="today-tasks">${annotateText(todayObj.tasks)}</p>
+              ${UI.justCheckedDate === todayObj.date && tm && !State.dayMastery?.[todayObj.date] ? `
+                <div class="post-task-prompt">
+                  <span>✓ <strong>Today's study task logged!</strong> Verify your retention on today's sections (${todayMids.length || 1} module${todayMids.length === 1 ? '' : 's'}):</span>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-today-prompt-quiz">🎯 Start ${targetQuizCnt}-Q Mastery Check →</button>
+                </div>
+              ` : ''}
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              ${!todayObj.isHoliday ? `
+                <button type="button" class="btn ${isTodayChecked ? '' : 'btn-primary'}" id="btn-toggle-today">
+                  ${isTodayChecked ? `✓ Logged (${todayObj.studyHours}h)` : `Complete Today (${todayObj.studyHours}h)`}
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-today-mastery">
+                  🎯 ${State.dayMastery?.[todayObj.date] ? `Retake Mastery (${State.dayMastery[todayObj.date].pct}%)` : `Check Mastery (${targetQuizCnt} Qs)`}
+                </button>
+                <button type="button" class="btn" id="btn-today-hub" data-subj="${todayObj.subjectCode}" data-mod="${todayObj.moduleId || ''}">
+                  📚 Study Hub
+                </button>
+                <button type="button" class="btn" id="btn-today-drill" data-subj="${todayObj.subjectCode}" data-mod="${todayMids[0] || ''}">
+                  📘 Section Qs →
+                </button>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      })()}
 
       <!-- Curriculum & Courseware Allocation Table -->
       <section class="surface-panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Curriculum Allocation by Class Video Length, Slide Pages &amp; 2027 Weights</h2>
-            <div style="font-size: 13px; color: var(--text-secondary);">Click any topic row to expand all Learning Modules and launch its integrated Study Hub reader.</div>
+            <h2 class="panel-title">Curriculum Allocation &amp; 96-Section Mastery Tracker</h2>
+            <div style="font-size: 13px; color: var(--text-secondary);">Click any topic row to expand all individual Sections/Modules, view per-section mastery %, practice section Q-Bank, or launch a Section Mastery Check.</div>
           </div>
-          <span class="badge badge-brand">176 Weekdays (4h) + 66 Weekend Drills (1.5h)</span>
+          <span class="badge badge-brand">96 Sections · 176 Weekdays + 66 Weekend Drills</span>
         </div>
         <div class="data-table-wrap">
           <table class="data-table">
@@ -748,43 +896,59 @@
                 <th>2027 Weight</th>
                 <th>Class Video</th>
                 <th>Core Slides</th>
-                <th>1000-Q</th>
+                <th>Section Mastery</th>
                 <th>Phase 1 (Wkdays)</th>
                 <th>Phase 2 (Wkdays)</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              ${curriculum.map(c => `
-                <tr class="subj-summary-row" data-exp="${c.code}" style="cursor: pointer;">
-                  <td><strong>${c.order}. ${escapeHtml(c.en)}</strong><br/><span style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.zh)}</span></td>
-                  <td class="mono">S${c.session}</td>
-                  <td class="mono"><span class="badge badge-gold">${escapeHtml(c.weight2027)}</span></td>
-                  <td class="mono">${c.videoHours}h</td>
-                  <td class="mono">${c.lecturePages}p <span style="color:var(--text-muted);">(${c.modules.length}M)</span></td>
-                  <td class="mono">${c.q1000Count}Q</td>
-                  <td class="mono"><strong>${c.phase1Days}d</strong> (${c.phase1Hours}h)</td>
-                  <td class="mono"><strong>${c.phase2Days}d</strong> (${c.phase2Hours}h)</td>
-                  <td style="white-space: nowrap;">
-                    <button type="button" class="btn btn-primary btn-sm btn-open-hub" data-subj="${c.code}">Study Hub</button>
-                    <button type="button" class="btn btn-sm btn-drill-subj" data-subj="${c.code}">Q-Bank</button>
-                  </td>
-                </tr>
-                ${UI.expandedSubj === c.code ? `
-                  <tr>
-                    <td colspan="9" style="background: var(--bg-subtle); padding: 14px 18px;">
-                      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px;">
-                        ${c.modules.map(m => `
-                          <button type="button" class="mod-nav-item btn-jump-mod" data-subj="${c.code}" data-mod="${m.id}">
-                            <span class="mono" style="color: var(--brand); font-weight: 700;">p.${m.startPage}–${m.endPage} (${m.pages}p)</span><br/>
-                            <strong>${escapeHtml(m.titleEn)}</strong>
-                          </button>
-                        `).join('')}
-                      </div>
+              ${curriculum.map(c => {
+                const masteredMods = c.modules.filter(m => getModuleMastery(m.id).tier === 'mastered').length;
+                return `
+                  <tr class="subj-summary-row" data-exp="${c.code}" style="cursor: pointer;">
+                    <td><strong>${c.order}. ${escapeHtml(c.en)}</strong><br/><span style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.zh)} · Click to view ${c.modules.length} sections</span></td>
+                    <td class="mono">S${c.session}</td>
+                    <td class="mono"><span class="badge badge-gold">${escapeHtml(c.weight2027)}</span></td>
+                    <td class="mono">${c.videoHours}h</td>
+                    <td class="mono">${c.lecturePages}p <span style="color:var(--text-muted);">(${c.modules.length}M)</span></td>
+                    <td class="mono"><span class="badge ${masteredMods === c.modules.length ? 'badge-success' : (masteredMods > 0 ? 'badge-brand' : '')}">${masteredMods}/${c.modules.length} Mastered</span></td>
+                    <td class="mono"><strong>${c.phase1Days}d</strong> (${c.phase1Hours}h)</td>
+                    <td class="mono"><strong>${c.phase2Days}d</strong> (${c.phase2Hours}h)</td>
+                    <td style="white-space: nowrap;">
+                      <button type="button" class="btn btn-primary btn-sm btn-open-hub" data-subj="${c.code}">Study Hub</button>
+                      <button type="button" class="btn btn-sm btn-drill-subj" data-subj="${c.code}">Sections (${c.q1000Count}Q)</button>
                     </td>
                   </tr>
-                ` : ''}
-              `).join('')}
+                  ${UI.expandedSubj === c.code ? `
+                    <tr>
+                      <td colspan="9" style="background: var(--bg-subtle); padding: 14px 18px;">
+                        <div class="sec-mastery-grid">
+                          ${c.modules.map(m => {
+                            const ms = getModuleMastery(m.id);
+                            const barW = ms.total > 0 ? Math.round((ms.done / ms.total) * 100) : 0;
+                            return `
+                              <div class="sec-mastery-card tier-${ms.tier}">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                                  <span class="mono" style="font-size:11.5px; color:var(--brand); font-weight:700;">p.${m.startPage}–${m.endPage} · ${ms.done}/${ms.total} Qs</span>
+                                  <span class="badge ${ms.badgeCls}" style="font-size:11px; padding:2px 7px;">${escapeHtml(ms.statusText)}</span>
+                                </div>
+                                <div style="font-weight:700; font-size:13.5px; margin-bottom:7px; line-height:1.35;">${escapeHtml(m.titleEn)}</div>
+                                <div class="sec-prog-track"><div class="sec-prog-fill" style="width:${barW}%;"></div></div>
+                                <div style="display:flex; gap:6px; margin-top:9px;">
+                                  <button type="button" class="btn btn-sm btn-jump-mod" data-subj="${c.code}" data-mod="${m.id}" style="flex:1; padding:4px 7px; font-size:11.5px;">📚 Slides</button>
+                                  <button type="button" class="btn btn-sm btn-sec-qbank" data-subj="${c.code}" data-mod="${m.id}" style="flex:1; padding:4px 7px; font-size:11.5px;">📘 Practice</button>
+                                  <button type="button" class="btn btn-primary btn-sm btn-sec-quiz" data-subj="${c.code}" data-mod="${m.id}" data-mtitle="${escapeHtml(m.titleEn)}" style="padding:4px 9px; font-size:11.5px;">🎯 Check</button>
+                                </div>
+                              </div>
+                            `;
+                          }).join('')}
+                        </div>
+                      </td>
+                    </tr>
+                  ` : ''}
+                `;
+              }).join('')}
             </tbody>
           </table>
         </div>
@@ -793,7 +957,7 @@
       <!-- Daily Timeline Checklist -->
       <section class="surface-panel">
         <div class="panel-head">
-          <h2 class="panel-title">Day-by-Day Schedule (${filteredDays.length} days shown)</h2>
+          <h2 class="panel-title">Day-by-Day Schedule &amp; Post-Task Mastery Log (${filteredDays.length} days shown)</h2>
           <span class="badge badge-holiday">21 Statutory Holiday Days Excluded (0h)</span>
         </div>
 
@@ -816,6 +980,8 @@
         <div class="schedule-list">
           ${filteredDays.map(d => {
             const checked = Boolean(State.completedDays[d.date]);
+            const dm = getDayMastery(d);
+            const showPrompt = UI.justCheckedDate === d.date && !State.dayMastery?.[d.date] && !d.isHoliday;
             return `
               <div class="sched-row ${d.isHoliday ? 'is-holiday' : ''} ${d.isWeekend ? 'is-weekend' : ''} ${checked ? 'is-done' : ''}">
                 <div>
@@ -831,13 +997,30 @@
                 <div class="sched-info-col">
                   <div class="sched-info-title">${annotateText(d.title)}</div>
                   <div class="sched-info-sub">${annotateText(d.tasks)}</div>
+                  ${showPrompt ? `
+                    <div class="post-task-prompt" style="margin-top:8px;">
+                      <span>✓ <strong>Task completed!</strong> Check your mastery on this day's sections:</span>
+                      <button type="button" class="btn btn-primary btn-sm btn-day-quiz" data-date="${d.date}" style="padding:3px 9px; font-size:11.5px;">🎯 Start Mastery Check →</button>
+                    </div>
+                  ` : ''}
                 </div>
                 <div class="sched-meta-col">
-                  <span class="badge ${d.isHoliday ? 'badge-holiday' : (d.isWeekend ? 'badge-gold' : 'badge-brand')}">
-                    ${d.isHoliday ? '0h Rest' : `${d.studyHours}h · Σ${d.cumulativeHours}h`}
-                  </span>
-                  ${!d.isHoliday && d.subjectCode !== 'mock' && d.subjectCode !== 'all' ? `
-                    <button type="button" class="btn btn-sm btn-row-hub" data-subj="${d.subjectCode}" data-mod="${d.moduleId || ''}" style="padding: 3px 8px; font-size: 11.5px;">Open Hub →</button>
+                  <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                    <span class="badge ${d.isHoliday ? 'badge-holiday' : (d.isWeekend ? 'badge-gold' : 'badge-brand')}">
+                      ${d.isHoliday ? '0h Rest' : `${d.studyHours}h · Σ${d.cumulativeHours}h`}
+                    </span>
+                    ${dm && dm.tested ? `<span class="badge ${dm.badgeCls}">${escapeHtml(dm.label)}</span>` : ''}
+                  </div>
+                  ${!d.isHoliday ? `
+                    <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                      ${d.subjectCode === 'mock'
+                        ? `<button type="button" class="btn btn-primary btn-sm btn-go-mocks" style="padding:3px 8px; font-size:11.5px;">⏱ Open CBT Mocks →</button>`
+                        : `
+                          <button type="button" class="btn btn-primary btn-sm btn-day-quiz" data-date="${d.date}" style="padding:3px 8px; font-size:11.5px;">🎯 ${State.dayMastery?.[d.date] ? 'Retest' : 'Check Mastery'}</button>
+                          ${d.subjectCode !== 'all' ? `<button type="button" class="btn btn-sm btn-row-hub" data-subj="${d.subjectCode}" data-mod="${d.moduleId || ''}" style="padding:3px 8px; font-size:11.5px;">📚 Hub</button>` : ''}
+                        `
+                      }
+                    </div>
                   ` : ''}
                 </div>
               </div>
@@ -847,11 +1030,33 @@
       </section>
     `;
 
+    const runDayQuiz = dayObj => {
+      if (!dayObj) return;
+      if (dayObj.subjectCode === 'mock') { switchView('mocks'); return; }
+      const mids = dayObj.moduleIds && dayObj.moduleIds.length ? dayObj.moduleIds : (dayObj.moduleId ? [dayObj.moduleId] : []);
+      launchMasteryQuiz({
+        title: `${dayObj.date} Post-Task Mastery Check · ${dayObj.subjectEn}`,
+        moduleIds: mids,
+        subjectCode: dayObj.subjectCode,
+        linkedDate: dayObj.date,
+        targetCount: dayObj.isWeekend ? 20 : 12,
+      });
+    };
+
     document.getElementById('btn-toggle-today')?.addEventListener('click', () => {
-      State.completedDays[todayObj.date] = !State.completedDays[todayObj.date];
+      const nextVal = !State.completedDays[todayObj.date];
+      if (nextVal) {
+        State.completedDays[todayObj.date] = true;
+        UI.justCheckedDate = todayObj.date;
+      } else {
+        delete State.completedDays[todayObj.date];
+        UI.justCheckedDate = null;
+      }
       saveState();
       render();
     });
+    document.getElementById('btn-today-mastery')?.addEventListener('click', () => runDayQuiz(todayObj));
+    document.getElementById('btn-today-prompt-quiz')?.addEventListener('click', () => runDayQuiz(todayObj));
     document.getElementById('btn-today-hub')?.addEventListener('click', e => {
       const sc = e.currentTarget.getAttribute('data-subj');
       const mid = e.currentTarget.getAttribute('data-mod');
@@ -860,12 +1065,9 @@
     });
     document.getElementById('btn-today-drill')?.addEventListener('click', e => {
       const sc = e.currentTarget.getAttribute('data-subj');
+      const mid = e.currentTarget.getAttribute('data-mod');
       if (sc === 'mock') switchView('mocks');
-      else {
-        if (sc && sc !== 'all') UI.qSubj = sc;
-        UI.qIndex = 0;
-        switchView('q1000');
-      }
+      else jumpToSectionQBank(sc, mid || 'all');
     });
 
     root.querySelectorAll('.subj-summary-row').forEach(tr => {
@@ -888,12 +1090,41 @@
     root.querySelectorAll('.btn-drill-subj').forEach(btn => {
       btn.addEventListener('click', e => {
         e.stopPropagation();
-        UI.qSubj = btn.getAttribute('data-subj');
-        UI.qFilter = 'all';
-        UI.qIndex = 0;
-        switchView('q1000');
+        jumpToSectionQBank(btn.getAttribute('data-subj'), 'all');
       });
     });
+
+    root.querySelectorAll('.btn-sec-qbank').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        jumpToSectionQBank(btn.getAttribute('data-subj'), btn.getAttribute('data-mod'));
+      });
+    });
+
+    root.querySelectorAll('.btn-sec-quiz').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const modId = btn.getAttribute('data-mod');
+        const sc = btn.getAttribute('data-subj');
+        const mtitle = btn.getAttribute('data-mtitle');
+        launchMasteryQuiz({
+          title: `Section Mastery Check · ${mtitle}`,
+          moduleIds: [modId],
+          subjectCode: sc,
+          targetCount: 10,
+        });
+      });
+    });
+
+    root.querySelectorAll('.btn-day-quiz').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dt = btn.getAttribute('data-date');
+        const dayObj = days.find(x => x.date === dt);
+        runDayQuiz(dayObj);
+      });
+    });
+
+    root.querySelectorAll('.btn-go-mocks').forEach(btn => btn.addEventListener('click', () => switchView('mocks')));
 
     document.getElementById('sched-month-sel')?.addEventListener('change', e => { UI.schedMonth = e.target.value; render(); });
     document.getElementById('sched-flt-sel')?.addEventListener('change', e => { UI.schedFilter = e.target.value; render(); });
@@ -906,8 +1137,13 @@
     root.querySelectorAll('.sched-check').forEach(chk => {
       chk.addEventListener('change', () => {
         const dt = chk.getAttribute('data-date');
-        if (chk.checked) State.completedDays[dt] = true;
-        else delete State.completedDays[dt];
+        if (chk.checked) {
+          State.completedDays[dt] = true;
+          UI.justCheckedDate = dt;
+        } else {
+          delete State.completedDays[dt];
+          if (UI.justCheckedDate === dt) UI.justCheckedDate = null;
+        }
         saveState();
         render();
       });
@@ -964,7 +1200,8 @@
           <select class="select-input" id="hub-subj-sel" style="font-weight: 700;">
             ${DB.schedule.curriculum.map(c => `<option value="${c.code}" ${c.code === subjSpec.code ? 'selected' : ''}>${c.order}. ${c.en} (${c.zh})</option>`).join('')}
           </select>
-          <button type="button" class="btn btn-primary" id="hub-drill-btn">📘 Drill ${subjSpec.q1000Count} Topic Qs →</button>
+          <button type="button" class="btn btn-primary" id="hub-sec-quiz-btn">🎯 Check Section Mastery</button>
+          <button type="button" class="btn" id="hub-drill-btn">📘 Practice Section Qs →</button>
         </div>
       </div>
 
@@ -974,15 +1211,18 @@
           <div class="surface-panel" style="padding: 16px; margin-bottom: 0;">
             <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 10px;">Learning Modules (${subjSpec.modules.length})</div>
             <div class="module-nav-list">
-              ${subjSpec.modules.map(m => `
-                <button type="button" class="mod-nav-item ${m.id === activeMod.id ? 'active' : ''}" data-hmod="${m.id}">
-                  <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--brand); font-family: var(--font-mono); font-weight: 700;">
-                    <span>Module ${m.moduleIndex}</span>
-                    <span>p.${m.startPage}–${m.endPage}</span>
-                  </div>
-                  <div style="font-weight: 600; margin-top: 2px;">${escapeHtml(m.titleEn)}</div>
-                </button>
-              `).join('')}
+              ${subjSpec.modules.map(m => {
+                const ms = getModuleMastery(m.id);
+                return `
+                  <button type="button" class="mod-nav-item ${m.id === activeMod.id ? 'active' : ''}" data-hmod="${m.id}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--brand); font-family: var(--font-mono); font-weight: 700;">
+                      <span>p.${m.startPage}–${m.endPage} (${ms.done}/${ms.total}Q)</span>
+                      ${ms.pct !== null ? `<span class="badge ${ms.badgeCls}" style="font-size:10px; padding:1px 6px;">${ms.pct}%</span>` : ''}
+                    </div>
+                    <div style="font-weight: 600; margin-top: 2px;">${escapeHtml(m.titleEn)}</div>
+                  </button>
+                `;
+              }).join('')}
             </div>
           </div>
 
@@ -1119,11 +1359,16 @@
       initStudyHubDefaults(e.target.value);
       render();
     });
+    document.getElementById('hub-sec-quiz-btn')?.addEventListener('click', () => {
+      launchMasteryQuiz({
+        title: `Section Mastery Check · ${activeMod.titleEn}`,
+        moduleIds: [activeMod.id],
+        subjectCode: subjSpec.code,
+        targetCount: 10,
+      });
+    });
     document.getElementById('hub-drill-btn')?.addEventListener('click', () => {
-      UI.qSubj = subjSpec.code;
-      UI.qFilter = 'all';
-      UI.qIndex = 0;
-      switchView('q1000');
+      jumpToSectionQBank(subjSpec.code, activeMod.id);
     });
 
     root.querySelectorAll('[data-hmod]').forEach(btn => {
@@ -1795,6 +2040,8 @@
       flagged: {},
       struck: {},
       paused: false,
+      linkedDate: mockObj.linkedDate || null,
+      isMasteryCheck: Boolean(mockObj.isMasteryCheck),
     };
     saveState();
     startExamClock();
@@ -1860,6 +2107,7 @@
     clearInterval(UI.examTimerInterval);
     let score = 0;
     const bySubj = {};
+    const byMod = {};
     for (const qid of ex.qIds) {
       const q = DB.byId.get(qid);
       if (!q) continue;
@@ -1869,20 +2117,41 @@
       bySubj[q.subjectCode] = bySubj[q.subjectCode] || { en: q.subjectEn, zh: q.subjectZh, correct: 0, total: 0 };
       bySubj[q.subjectCode].total++;
       if (ok) bySubj[q.subjectCode].correct++;
+      if (q.moduleId) {
+        byMod[q.moduleId] = byMod[q.moduleId] || {
+          id: q.moduleId,
+          subjectCode: q.subjectCode,
+          titleEn: q.moduleTitleEn || q.moduleId,
+          correct: 0,
+          total: 0,
+        };
+        byMod[q.moduleId].total++;
+        if (ok) byMod[q.moduleId].correct++;
+      }
       recordQuestionAttempt(q, choice || '—', ok);
+    }
+    const pct = Math.round((score / Math.max(1, ex.qIds.length)) * 100);
+    if (ex.linkedDate) {
+      State.dayMastery = State.dayMastery || {};
+      State.dayMastery[ex.linkedDate] = { score, total: ex.qIds.length, pct, ts: Date.now() };
+      State.completedDays[ex.linkedDate] = true;
+      if (UI.justCheckedDate === ex.linkedDate) UI.justCheckedDate = null;
     }
     const attempt = {
       id: `att_${Date.now()}`,
       mockId: ex.mockId,
       title: ex.title,
       date: getTodayIso(),
+      linkedDate: ex.linkedDate || null,
+      isMasteryCheck: Boolean(ex.isMasteryCheck),
       score,
       total: ex.qIds.length,
-      pct: Math.round((score / ex.qIds.length) * 100),
+      pct,
       elapsedSec: ex.durationSec - ex.remainingSec,
       qIds: ex.qIds,
       answers: ex.answers,
       bySubj,
+      byMod,
     };
     State.mockAttempts.unshift(attempt);
     State.activeExam = null;
@@ -2131,31 +2400,62 @@
     const att = UI.reviewAttempt;
     const q = DB.byId.get(att.qIds[UI.reviewIndex]);
     const userAns = att.answers[q.id] || null;
+    const modEntries = Object.values(att.byMod || {});
 
     root.innerHTML = `
       <div class="page-header">
         <div>
-          <div class="eyebrow">CBT Diagnostic Score Report &amp; Official Solutions</div>
+          <div class="eyebrow">${att.isMasteryCheck ? '🎯 Post-Task &amp; Section Mastery Diagnostic' : 'CBT Diagnostic Score Report &amp; Official Solutions'}</div>
           <h1 class="page-title">${escapeHtml(att.title)} — ${att.score}/${att.total} (${att.pct}%)</h1>
-          <p class="page-desc">Elapsed: ${formatSeconds(att.elapsedSec || 0)} · ${att.pct >= 70 ? 'On track above the 70% MPS safety line!' : 'Missed questions have been added to your Mistake Vault.'}</p>
+          <p class="page-desc">Elapsed: ${formatSeconds(att.elapsedSec || 0)} · ${att.pct >= 75 ? '✓ Strong Mastery (≥75%)! Ready for the next section.' : (att.pct >= 55 ? 'Solidifying (55–74%) — review missed explanations below.' : '⚠ Below mastery target (<55%) — missed questions synced to Mistake Vault; review section slides.')}</p>
         </div>
-        <button type="button" class="btn" id="btn-back-mocks">← Back to Mock Center</button>
+        <div class="header-actions">
+          ${att.isMasteryCheck || att.linkedDate ? `<button type="button" class="btn btn-primary" id="btn-back-plan">📅 Back to Study Plan</button>` : ''}
+          <button type="button" class="btn" id="btn-back-mocks">← Mock &amp; Quiz Center</button>
+        </div>
       </div>
 
-      <section class="surface-panel">
-        <div class="panel-head"><h2 class="panel-title">Topic Breakdown</h2></div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;">
-          ${Object.entries(att.bySubj || {}).map(([code, s]) => {
-            const spct = Math.round((s.correct / s.total) * 100);
-            return `
-              <div style="padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-subtle);">
-                <div style="font-weight: 700; font-size: 13.5px;">${escapeHtml(s.en)}</div>
-                <div class="mono" style="font-size: 18px; font-weight: 700; color: ${spct >= 70 ? 'var(--success)' : 'var(--danger)'};">${s.correct}/${s.total} (${spct}%)</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </section>
+      ${modEntries.length > 0 ? `
+        <section class="surface-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Section-by-Section Mastery Diagnostic (${modEntries.length} Section${modEntries.length === 1 ? '' : 's'})</h2>
+            <span class="badge ${att.pct >= 75 ? 'badge-success' : (att.pct >= 55 ? 'badge-gold' : 'badge-danger')}">Overall: ${att.pct}%</span>
+          </div>
+          <div class="sec-mastery-grid">
+            ${modEntries.map(m => {
+              const mpct = Math.round((m.correct / Math.max(1, m.total)) * 100);
+              const tier = mpct >= 75 ? 'mastered' : (mpct >= 55 ? 'progress' : 'weak');
+              const bcls = mpct >= 75 ? 'badge-success' : (mpct >= 55 ? 'badge-gold' : 'badge-danger');
+              const lbl = mpct >= 75 ? '✓ Mastered' : (mpct >= 55 ? 'Reviewing' : '⚠ Re-study');
+              return `
+                <div class="sec-mastery-card tier-${tier}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <span class="mono" style="font-size:13px; font-weight:700;">${m.correct}/${m.total} (${mpct}%)</span>
+                    <span class="badge ${bcls}" style="font-size:11px;">${lbl}</span>
+                  </div>
+                  <div style="font-weight:700; font-size:13px; margin-bottom:8px;">${escapeHtml(m.titleEn)}</div>
+                  <button type="button" class="btn btn-sm rev-jump-mod-btn" data-subj="${escapeHtml(m.subjectCode)}" data-mod="${escapeHtml(m.id)}" style="width:100%; padding:4px 8px; font-size:11.5px;">📚 Open Section Slides →</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      ` : `
+        <section class="surface-panel">
+          <div class="panel-head"><h2 class="panel-title">Topic Breakdown</h2></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;">
+            ${Object.entries(att.bySubj || {}).map(([code, s]) => {
+              const spct = Math.round((s.correct / s.total) * 100);
+              return `
+                <div style="padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-subtle);">
+                  <div style="font-weight: 700; font-size: 13.5px;">${escapeHtml(s.en)}</div>
+                  <div class="mono" style="font-size: 18px; font-weight: 700; color: ${spct >= 70 ? 'var(--success)' : 'var(--danger)'};">${s.correct}/${s.total} (${spct}%)</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `}
 
       <div class="cbt-layout">
         <div class="question-stage">
@@ -2163,11 +2463,12 @@
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
               <span class="mono" style="font-weight: 700;">Q${UI.reviewIndex + 1} / ${att.qIds.length}</span>
               <span class="badge badge-brand">${escapeHtml(q.subjectEn)}</span>
+              ${q.moduleTitleEn ? `<span class="badge">${escapeHtml(q.moduleTitleEn)}</span>` : ''}
               <span class="badge ${userAns === q.answer ? 'badge-success' : 'badge-danger'}">
                 ${userAns === q.answer ? `✓ Correct (${q.answer})` : `✕ Selected: ${userAns || 'None'} · Correct: ${q.answer}`}
               </span>
             </div>
-            <button type="button" class="btn btn-sm" id="rev-hub-btn">📚 Open Topic in Study Hub</button>
+            <button type="button" class="btn btn-sm" id="rev-hub-btn">📚 Open Section in Study Hub</button>
           </div>
           <div class="q-stem">${renderQuestionBlocksHtml(q.blocks)}</div>
           <div class="options-stack">
@@ -2200,27 +2501,43 @@
       </div>
     `;
 
+    document.getElementById('btn-back-plan')?.addEventListener('click', () => { UI.reviewAttempt = null; switchView('schedule'); });
     document.getElementById('btn-back-mocks')?.addEventListener('click', () => { UI.reviewAttempt = null; render(); });
-    document.getElementById('rev-hub-btn')?.addEventListener('click', () => { initStudyHubDefaults(q.subjectCode); switchView('hub'); });
+    document.getElementById('rev-hub-btn')?.addEventListener('click', () => { initStudyHubDefaults(q.subjectCode, q.moduleId); switchView('hub'); });
+    root.querySelectorAll('.rev-jump-mod-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        UI.reviewAttempt = null;
+        initStudyHubDefaults(btn.getAttribute('data-subj'), btn.getAttribute('data-mod'));
+        switchView('hub');
+      });
+    });
     document.getElementById('rev-prev-btn')?.addEventListener('click', () => { if (UI.reviewIndex > 0) { UI.reviewIndex--; render(); } });
     document.getElementById('rev-next-btn')?.addEventListener('click', () => { if (UI.reviewIndex < att.qIds.length - 1) { UI.reviewIndex++; render(); } });
     root.querySelectorAll('[data-rjump]').forEach(b => b.addEventListener('click', () => { UI.reviewIndex = Number(b.getAttribute('data-rjump')); render(); }));
   }
 
   // ==========================================================================
-  // VIEW 4 & 5: 1000-Q TOPIC BANK & MISTAKE VAULT
+  // VIEW 4 & 5: 96-SECTION 1000-Q BANK & MISTAKE VAULT
   // ==========================================================================
 
   function renderQ1000View(root) {
+    const activeSubjSpec = DB.schedule?.curriculum.find(c => c.code === UI.qSubj) || null;
+    const subjModules = activeSubjSpec ? activeSubjSpec.modules : [];
+    if (UI.qModId !== 'all' && activeSubjSpec && !subjModules.some(m => m.id === UI.qModId)) {
+      UI.qModId = 'all';
+    }
+    const effMods = UI.qModId !== 'all' ? new Set(expandEffectiveModIds([UI.qModId])) : null;
+
     const filtered = DB.q1000.filter(q => {
       if (UI.qSubj !== 'all' && q.subjectCode !== UI.qSubj) return false;
+      if (effMods && !effMods.has(q.moduleId)) return false;
       const h = State.qHistory[q.id];
       if (UI.qFilter === 'unseen' && h) return false;
       if (UI.qFilter === 'wrong' && (!h || h.correct)) return false;
       if (UI.qFilter === 'saved' && !State.bookmarks[q.id]) return false;
       if (UI.qSearch) {
         const needle = UI.qSearch.toLowerCase();
-        const hay = `${q.blocks.map(b => b.content || (b.rows || []).join(' ')).join(' ')} ${q.options.A} ${q.options.B} ${q.options.C}`.toLowerCase();
+        const hay = `${q.moduleTitleEn || ''} ${q.blocks.map(b => b.content || (b.rows || []).join(' ')).join(' ')} ${q.options.A} ${q.options.B} ${q.options.C}`.toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       return true;
@@ -2228,23 +2545,33 @@
 
     if (UI.qIndex >= filtered.length) UI.qIndex = 0;
     const q = filtered[UI.qIndex] || null;
+    const selectedModObj = UI.qModId !== 'all' ? DB.modById.get(UI.qModId) : null;
 
     root.innerHTML = `
       <div class="page-header">
         <div>
-          <div class="eyebrow">2026 CFA Level I 1,000-Question Topic Bank</div>
-          <h1 class="page-title">Structured Topic Practice</h1>
-          <p class="page-desc">English exam stems with inline/tap Chinese proper-term annotations, distractor strikeout, and official CFA solution cards.</p>
+          <div class="eyebrow">96-Section Curriculum Question Bank · Sequential Module Order</div>
+          <h1 class="page-title">Section-by-Section Practice &amp; Mastery</h1>
+          <p class="page-desc">Every question is mapped to its exact <strong>Learning Module / Section</strong>. Pick any chapter you just studied to practice untimed or take a timed <strong>Section Mastery Check</strong>.</p>
         </div>
         <div class="header-actions">
+          ${selectedModObj ? `
+            <button type="button" class="btn btn-primary" id="btn-launch-sec-check">
+              🎯 Check Mastery: ${escapeHtml(selectedModObj.titleEn.split(':')[0])}
+            </button>
+          ` : (activeSubjSpec ? `
+            <button type="button" class="btn btn-primary" id="btn-launch-subj-check">
+              🎯 ${escapeHtml(activeSubjSpec.en)} Mastery Quiz (15 Qs)
+            </button>
+          ` : '')}
           <button type="button" class="btn ${UI.qInstantReveal ? 'btn-primary' : ''}" id="btn-toggle-study-mode">
-            ${UI.qInstantReveal ? '👁 Study Mode: Instant Solution ON' : '✍ Practice Mode: Answer First'}
+            ${UI.qInstantReveal ? '👁 Instant Solution ON' : '✍ Answer First'}
           </button>
         </div>
       </div>
 
       <div class="filter-bar">
-        <select class="select-input" id="q1000-subj-sel">
+        <select class="select-input" id="q1000-subj-sel" style="font-weight:700;">
           <option value="all" ${UI.qSubj === 'all' ? 'selected' : ''}>All 10 Subjects (${DB.q1000.length} Qs)</option>
           ${SUBJECTS_LIST.map(s => {
             const cnt = DB.q1000.filter(x => x.subjectCode === s.code).length;
@@ -2252,21 +2579,91 @@
             return `<option value="${s.code}" ${UI.qSubj === s.code ? 'selected' : ''}>${s.en} (${done}/${cnt})</option>`;
           }).join('')}
         </select>
+
+        ${subjModules.length > 0 ? `
+          <select class="select-input" id="q1000-mod-sel" style="max-width: 340px;">
+            <option value="all" ${UI.qModId === 'all' ? 'selected' : ''}>All ${subjModules.length} Sections in ${escapeHtml(activeSubjSpec.en)}</option>
+            ${subjModules.map(m => {
+              const ms = getModuleMastery(m.id);
+              const pctTxt = ms.pct !== null ? ` · ${ms.pct}%` : '';
+              return `<option value="${m.id}" ${UI.qModId === m.id ? 'selected' : ''}>${escapeHtml(m.titleEn)} (${ms.done}/${ms.total}Q${pctTxt})</option>`;
+            }).join('')}
+          </select>
+        ` : ''}
+
         <select class="select-input" id="q1000-flt-sel">
           <option value="all" ${UI.qFilter === 'all' ? 'selected' : ''}>All Questions</option>
           <option value="unseen" ${UI.qFilter === 'unseen' ? 'selected' : ''}>Unattempted Only</option>
           <option value="wrong" ${UI.qFilter === 'wrong' ? 'selected' : ''}>Missed Last Attempt</option>
           <option value="saved" ${UI.qFilter === 'saved' ? 'selected' : ''}>★ Saved Bookmarks</option>
         </select>
-        <input type="search" class="text-input" id="q1000-search-inp" placeholder="Filter by keyword (e.g. LIFO, OAS, GIPS)…" value="${escapeHtml(UI.qSearch)}" />
+        <input type="search" class="text-input" id="q1000-search-inp" placeholder="Filter keyword (e.g. LIFO, OAS, GIPS)…" value="${escapeHtml(UI.qSearch)}" />
+        ${subjModules.length > 0 ? `
+          <button type="button" class="btn btn-sm" id="btn-toggle-sec-strip">${UI.showSecStrip ? '▲ Hide Sections' : `▼ Show ${subjModules.length} Sections`}</button>
+        ` : ''}
       </div>
 
-      ${!q ? `<div class="surface-panel"><h2 class="panel-title">No matching questions</h2></div>` : renderSinglePracticeCardHtml(q, filtered)}
+      ${subjModules.length > 0 && UI.showSecStrip ? `
+        <section class="surface-panel" style="padding: 14px 16px; margin-bottom: 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <strong style="font-size:13.5px;">${escapeHtml(activeSubjSpec.en)} — Select a Section to Practice or Test Mastery:</strong>
+            ${UI.qModId !== 'all' ? `<button type="button" class="btn btn-sm" id="btn-clear-mod-flt" style="padding:3px 9px; font-size:11.5px;">Show All ${subjModules.length} Sections</button>` : ''}
+          </div>
+          <div class="sec-strip-scroll">
+            ${subjModules.map(m => {
+              const ms = getModuleMastery(m.id);
+              const barW = ms.total > 0 ? Math.round((ms.done / ms.total) * 100) : 0;
+              const isAct = UI.qModId === m.id;
+              return `
+                <button type="button" class="sec-pill-card tier-${ms.tier} ${isAct ? 'active' : ''}" data-qmod="${m.id}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:6px;">
+                    <span class="mono" style="font-size:11px; color:var(--brand); font-weight:700;">${ms.done}/${ms.total} Qs</span>
+                    <span class="badge ${ms.badgeCls}" style="font-size:10px; padding:1px 6px;">${escapeHtml(ms.statusText)}</span>
+                  </div>
+                  <div class="sec-pill-title">${escapeHtml(m.titleEn)}</div>
+                  <div class="sec-prog-track" style="width:100%;"><div class="sec-prog-fill" style="width:${barW}%;"></div></div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      ` : ''}
+
+      ${!q ? `<div class="surface-panel"><h2 class="panel-title">No matching questions in this filter</h2><p class="page-desc">Try switching "Unattempted Only" back to "All Questions" or picking another section above.</p></div>` : renderSinglePracticeCardHtml(q, filtered)}
     `;
 
     bindSinglePracticeEvents(root, q, filtered);
     document.getElementById('btn-toggle-study-mode')?.addEventListener('click', () => { UI.qInstantReveal = !UI.qInstantReveal; render(); });
-    document.getElementById('q1000-subj-sel')?.addEventListener('change', e => { UI.qSubj = e.target.value; UI.qIndex = 0; render(); });
+    document.getElementById('btn-toggle-sec-strip')?.addEventListener('click', () => { UI.showSecStrip = !UI.showSecStrip; render(); });
+    document.getElementById('btn-clear-mod-flt')?.addEventListener('click', () => { UI.qModId = 'all'; UI.qIndex = 0; render(); });
+    document.getElementById('q1000-subj-sel')?.addEventListener('change', e => { UI.qSubj = e.target.value; UI.qModId = 'all'; UI.qIndex = 0; render(); });
+    document.getElementById('q1000-mod-sel')?.addEventListener('change', e => { UI.qModId = e.target.value; UI.qIndex = 0; render(); });
+    root.querySelectorAll('[data-qmod]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mid = btn.getAttribute('data-qmod');
+        UI.qModId = UI.qModId === mid ? 'all' : mid;
+        UI.qIndex = 0;
+        render();
+      });
+    });
+    document.getElementById('btn-launch-sec-check')?.addEventListener('click', () => {
+      if (!selectedModObj) return;
+      launchMasteryQuiz({
+        title: `Section Mastery Check · ${selectedModObj.titleEn}`,
+        moduleIds: [selectedModObj.id],
+        subjectCode: selectedModObj.subjectCode,
+        targetCount: 10,
+      });
+    });
+    document.getElementById('btn-launch-subj-check')?.addEventListener('click', () => {
+      if (!activeSubjSpec) return;
+      launchMasteryQuiz({
+        title: `${activeSubjSpec.en} Topic Mastery Check`,
+        moduleIds: activeSubjSpec.modules.map(m => m.id),
+        subjectCode: activeSubjSpec.code,
+        targetCount: 15,
+      });
+    });
     document.getElementById('q1000-flt-sel')?.addEventListener('change', e => { UI.qFilter = e.target.value; UI.qIndex = 0; render(); });
     document.getElementById('q1000-search-inp')?.addEventListener('input', e => {
       UI.qSearch = e.target.value; UI.qIndex = 0; render();
@@ -2285,12 +2682,13 @@
       <div class="cbt-layout ${UI.duoSplitCalc && window.innerWidth >= 640 ? 'duo-split-calc' : ''}">
         <div class="question-stage">
           <div class="q-meta-bar">
-            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-              <span class="mono" style="font-weight: 700;">#${q.num} (${UI.qIndex + 1} of ${list.length})</span>
+            <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+              <span class="mono" style="font-weight: 700;">Q${UI.qIndex + 1}/${list.length} <span style="color:var(--text-muted); font-weight:500;">(#${q.num})</span></span>
               <span class="badge badge-brand">${escapeHtml(q.subjectEn)}</span>
+              ${q.moduleTitleEn ? `<span class="badge badge-gold" title="Curriculum Section">${escapeHtml(q.moduleTitleEn)}</span>` : ''}
             </div>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button type="button" class="btn btn-sm" id="prac-hub-btn">📚 Study Hub</button>
+              <button type="button" class="btn btn-sm" id="prac-hub-btn">📚 Section Slides</button>
               <button type="button" class="btn btn-sm ${UI.duoSplitCalc && window.innerWidth >= 640 ? 'btn-primary' : ''}" id="prac-calc-btn">🧮 ${window.innerWidth >= 640 ? (UI.duoSplitCalc ? 'Split BA II+ On' : 'Split BA II+') : 'BA II+'}</button>
               <button type="button" class="btn btn-sm" id="prac-save-btn">${isSaved ? '★ Saved' : '☆ Save'}</button>
             </div>
@@ -2342,7 +2740,7 @@
             <div class="q-matrix-grid">
               ${list.slice(0, 160).map((item, idx) => {
                 const h = State.qHistory[item.id];
-                return `<button type="button" class="q-cell-btn ${idx === UI.qIndex ? 'current' : ''} ${h ? (h.correct ? 'res-ok' : 'res-err') : ''}" data-pjump="${idx}">${item.num}</button>`;
+                return `<button type="button" class="q-cell-btn ${idx === UI.qIndex ? 'current' : ''} ${h ? (h.correct ? 'res-ok' : 'res-err') : ''}" data-pjump="${idx}">${idx + 1}</button>`;
               }).join('')}
             </div>
           `}
@@ -2361,7 +2759,7 @@
       if (window.innerWidth >= 640) { UI.duoSplitCalc = true; render(); }
       else { document.getElementById('calc-modal-backdrop').classList.add('open'); renderCalculatorModal(); }
     });
-    document.getElementById('prac-hub-btn')?.addEventListener('click', () => { initStudyHubDefaults(q.subjectCode); switchView('hub'); });
+    document.getElementById('prac-hub-btn')?.addEventListener('click', () => { initStudyHubDefaults(q.subjectCode, q.moduleId); switchView('hub'); });
     document.getElementById('prac-calc-btn')?.addEventListener('click', () => {
       if (window.innerWidth >= 640) { UI.duoSplitCalc = !UI.duoSplitCalc; render(); }
       else { document.getElementById('calc-modal-backdrop').classList.add('open'); renderCalculatorModal(); }
