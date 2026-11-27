@@ -1,8 +1,9 @@
-const CACHE_NAME = 'cfa-l1-aug2027-v3';
+const CACHE_NAME = 'cfa-l1-aug2027-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './ba2plus.js',
   './app.js',
   './manifest.webmanifest',
   './apple-touch-icon.png',

@@ -1493,3 +1493,367 @@ h1.page-title {
     height: 380px;
   }
 }
+
+/* ==========================================================================
+   V3 Module: Authentic Texas Instruments BA II Plus Professional Simulator
+   ========================================================================== */
+
+.ba2-lab-grid {
+  display: grid;
+  grid-template-columns: 372px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.ba2-left-stage {
+  position: sticky;
+  top: 20px;
+}
+
+.ba2-chassis {
+  width: 100%;
+  max-width: 368px;
+  margin: 0 auto;
+  background: linear-gradient(165deg, #353c46 0%, #232830 55%, #1b1f26 100%);
+  border: 1.5px solid #4a5360;
+  border-radius: 22px;
+  padding: 16px 15px 18px;
+  box-shadow:
+    0 20px 44px rgba(10, 16, 26, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45);
+  color: #f3f5f8;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ba2-bezel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 10px;
+}
+
+.ba2-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f4f6fa;
+}
+
+.ba2-pro-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(240, 186, 86, 0.16);
+  color: #f2c063;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.ba2-sub-brand {
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  color: #9da7b4;
+  margin-top: 1px;
+}
+
+.ba2-audio-pill {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #dce2ec;
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ba2-lcd-frame {
+  background: linear-gradient(180deg, #c6d0b9 0%, #d2dcc6 100%);
+  border: 3px solid #161a20;
+  border-radius: 10px;
+  padding: 7px 11px 9px;
+  box-shadow:
+    inset 0 2px 5px rgba(18, 28, 16, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #162016;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.18s ease;
+}
+
+.ba2-lcd-frame.is-off {
+  background: #6d7369;
+  color: transparent;
+}
+
+.ba2-lcd-annunciators {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(22, 32, 22, 0.12);
+  padding-bottom: 3px;
+}
+
+.ba2-ann {
+  opacity: 0.15;
+  transition: opacity 0.1s ease;
+}
+
+.ba2-ann.on {
+  opacity: 1;
+  color: #0e170e;
+}
+
+.ba2-lcd-frame.is-off .ba2-ann {
+  opacity: 0;
+}
+
+.ba2-lcd-main-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+  font-family: var(--font-mono);
+}
+
+.ba2-lcd-prompt {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e2c1e;
+  white-space: nowrap;
+}
+
+.ba2-lcd-star {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e2c1e;
+  width: 10px;
+  text-align: center;
+}
+
+.ba2-lcd-digits {
+  flex: 1;
+  text-align: right;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #101910;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ba2-status-strip {
+  margin: 7px 2px 9px;
+  font-size: 11px;
+  color: #bac4d2;
+  min-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ba2-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(9, auto);
+  column-gap: 7px;
+  row-gap: 5px;
+}
+
+.ba2-key-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ba2-tall-cell {
+  height: 100%;
+}
+
+.ba2-sec-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #f0ba56;
+  height: 13px;
+  line-height: 13px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ba2-key {
+  width: 100%;
+  height: 36px;
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, #3c444f 0%, #2d343d 100%);
+  color: #f5f7fa;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  padding: 0 2px;
+  box-shadow:
+    0 3px 0 #15191f,
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.1s ease;
+  touch-action: manipulation;
+}
+
+.ba2-key:hover {
+  filter: brightness(1.07);
+}
+
+.ba2-key:active,
+.ba2-key.is-replaying {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #15191f,
+    inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.ba2-key.is-replaying {
+  outline: 2px solid #f0ba56;
+  outline-offset: 1px;
+}
+
+/* Iconic Gold 2ND Key */
+.ba2-key-second {
+  background: linear-gradient(180deg, #e7ac3e 0%, #c98c21 100%);
+  color: #191306;
+  box-shadow:
+    0 3px 0 #6e4a0c,
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+/* Iconic White/Ivory TVM Row (N, I/Y, PV, PMT, FV) */
+.ba2-key-tvm {
+  background: linear-gradient(180deg, #f3f5f8 0%, #d9dfe7 100%);
+  color: #17202b;
+  font-weight: 800;
+  box-shadow:
+    0 3px 0 #7b8492,
+    inset 0 1px 0 #ffffff;
+}
+
+/* Tactile Graphite Number Pad (0-9, ., +|-) */
+.ba2-key-num {
+  background: linear-gradient(180deg, #56606d 0%, #434b56 100%);
+  color: #ffffff;
+  font-size: 15px;
+}
+
+/* Power & Clear Keys */
+.ba2-key-clear,
+.ba2-key-power {
+  background: linear-gradient(180deg, #594442 0%, #443230 100%);
+  color: #ffdcd8;
+  font-size: 11.5px;
+}
+
+/* Tall Equals Key (Spans Rows 8-9 Col 5) */
+.ba2-key-tall {
+  flex: 1;
+  height: auto;
+  min-height: 90px;
+  font-size: 18px;
+  background: linear-gradient(180deg, #475468 0%, #333e4f 100%);
+}
+
+/* Tape & Register Inspector Cards */
+.ba2-tape-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 112px;
+  overflow-y: auto;
+}
+
+.ba2-mini-tape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 368px;
+}
+
+.ba2-tape-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.ba2-tape-chip.is-sec {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.ba2-reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 10px;
+}
+
+.ba2-reg-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.ba2-reg-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.ba2-reg-val {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+@media (max-width: 960px) {
+  .ba2-lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .ba2-left-stage {
+    position: static;
+  }
+  .ba2-chassis {
+    padding: 13px 11px 15px;
+  }
+  .ba2-keypad-grid {
+    column-gap: 5px;
+    row-gap: 4px;
+  }
+  .ba2-key {
+    height: 35px;
+  }
+  .ba2-lcd-digits {
+    font-size: 21px;
+  }
+}
