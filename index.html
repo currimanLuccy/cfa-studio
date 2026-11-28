@@ -30,6 +30,7 @@
     </div>
     <div class="mobile-top-actions">
       <button type="button" class="icon-chip-btn" id="mobile-term-btn" title="Cycle Chinese Term Annotation Mode">CN: Inline</button>
+      <button type="button" class="icon-chip-btn" id="mobile-coach-btn" aria-label="Open Diagnostic Coach" onclick="window.Coach && window.Coach.openPicker()">🎓</button>
       <button type="button" class="icon-chip-btn" id="mobile-calc-btn" aria-label="Open Financial Calculator">BA II+</button>
       <button type="button" class="icon-chip-btn" id="mobile-theme-btn" aria-label="Toggle Theme">◐</button>
     </div>
@@ -90,6 +91,10 @@
         <button type="button" class="rail-btn" data-view="toolkit" id="nav-toolkit">
           <span class="rail-btn-left"><span>🧭</span> <span>Flashcards &amp; Tools</span></span>
           <span class="rail-badge">2303</span>
+        </button>
+        <button type="button" class="rail-btn" id="nav-coach" onclick="window.Coach &amp;&amp; window.Coach.openPicker()">
+          <span class="rail-btn-left"><span>🎓</span> <span>Diagnostic Coach</span></span>
+          <span class="rail-badge">AI</span>
         </button>
       </nav>
 
@@ -222,6 +227,9 @@
   </div>
 
   <script src="./ba2plus.js"></script>
+  <script src="./diagnostic_engine.js"></script>
+  <script src="./cloud_ai.js"></script>
+  <script src="./coach.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

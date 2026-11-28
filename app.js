@@ -866,6 +866,9 @@
                 <button type="button" class="btn btn-primary" id="btn-today-mastery">
                   🎯 ${State.dayMastery?.[todayObj.date] ? `Retake Mastery (${State.dayMastery[todayObj.date].pct}%)` : `Check Mastery (${targetQuizCnt} Qs)`}
                 </button>
+                <button type="button" class="btn btn-primary" id="btn-today-coach" onclick="window.Coach && window.Coach.open({ moduleIds: ${escapeHtml(JSON.stringify(todayMids))}, subjectCode: '${todayObj.subjectCode}' })">
+                  🎓 Coach Drill
+                </button>
                 <button type="button" class="btn" id="btn-today-hub" data-subj="${todayObj.subjectCode}" data-mod="${todayObj.moduleId || ''}">
                   📚 Study Hub
                 </button>
@@ -2800,7 +2803,7 @@
     if (UI.qIndex >= items.length) UI.qIndex = 0;
     const curQ = items[UI.qIndex] || null;
 
-    root.innerHTML = `
+    root.innerHTML = (window.Coach ? window.Coach.chronicBannerHtml() : '') + `
       <div class="page-header">
         <div>
           <div class="eyebrow">Weekend Review &amp; Weak-LOS Elimination</div>
@@ -3087,6 +3090,20 @@
       });
     }
   }
+
+  window.CFAApp = {
+    getSectionQuestions,
+    renderQuestionBlocksHtml,
+    listModules() {
+      const m = new Map();
+      for (const q of DB.q1000 || []) {
+        if (!q.moduleId) continue;
+        const e = m.get(q.moduleId) || { id: q.moduleId, subjectCode: q.subjectCode, title: q.moduleTitleEn || q.moduleId, count: 0 };
+        e.count++; m.set(q.moduleId, e);
+      }
+      return [...m.values()];
+    },
+  };
 
   document.addEventListener('DOMContentLoaded', init);
 })();
