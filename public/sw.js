@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cfa-l1-aug2027-v7';
+const CACHE_NAME = 'cfa-l1-aug2027-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
