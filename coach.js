@@ -226,5 +226,6 @@
   }
 
   bindChronicBanner();
-  global.Coach = { open, openPicker, close, chronicBannerHtml, timelineSvg };
+  function openSettings() { openPicker(); S.prevStage = 0; S.stage = 4; render(); }
+  global.Coach = { open, openPicker, openSettings, close, chronicBannerHtml, timelineSvg };
 })(typeof window !== 'undefined' ? window : globalThis);

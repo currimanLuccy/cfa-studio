@@ -30,6 +30,7 @@
     </div>
     <div class="mobile-top-actions">
       <button type="button" class="icon-chip-btn" id="mobile-term-btn" title="Cycle Chinese Term Annotation Mode">CN: Inline</button>
+      <button type="button" class="icon-chip-btn" id="mobile-cloud-btn" aria-label="云端 &amp; AI 设置" onclick="window.Coach &amp;&amp; window.Coach.openSettings()">⚙</button>
       <button type="button" class="icon-chip-btn" id="mobile-coach-btn" aria-label="Open Diagnostic Coach" onclick="window.Coach && window.Coach.openPicker()">🎓</button>
       <button type="button" class="icon-chip-btn" id="mobile-calc-btn" aria-label="Open Financial Calculator">BA II+</button>
       <button type="button" class="icon-chip-btn" id="mobile-theme-btn" aria-label="Toggle Theme">◐</button>
@@ -95,6 +96,9 @@
         <button type="button" class="rail-btn" id="nav-coach" onclick="window.Coach &amp;&amp; window.Coach.openPicker()">
           <span class="rail-btn-left"><span>🎓</span> <span>Diagnostic Coach</span></span>
           <span class="rail-badge">AI</span>
+        </button>
+        <button type="button" class="rail-btn" id="nav-cloud" onclick="window.Coach &amp;&amp; window.Coach.openSettings()">
+          <span class="rail-btn-left"><span>⚙</span> <span>云端错题 &amp; AI API</span></span>
         </button>
       </nav>
 
